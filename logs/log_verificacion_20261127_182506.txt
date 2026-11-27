@@ -1,0 +1,29 @@
+DIAGNOSTICO DE FUENTES - inicio 2026-11-27 18:25:06
+FECHA_INICIO=2000-01-01 | FECHA_CORTE=2025-12-31 | User-Agent=UNCP-Finanzas1-TorresCondor/1.0 (investigacion academica; e_2024200534A@uncp.edu.pe)
+[2026-11-27 18:25:06] === ETAPA 1: robots.txt ===
+[2026-11-27 18:25:06] robots api.worldbank.org: ERROR HTTP 404 | application/json | 54 bytes | https://api.worldbank.org/robots.txt
+[2026-11-27 18:25:08]    api.worldbank.org: sin robots.txt utilizable (no hay reglas declaradas)
+[2026-11-27 18:25:08] robots www.datosabiertos.gob.pe: OK 200 | text/plain | 2,211 bytes | https://www.datosabiertos.gob.pe/robots.txt
+[2026-11-27 18:25:10]    guardado en datos_crudos/robots_datosabiertos.txt
+[2026-11-27 18:25:11] robots www.investinperu.pe: ERROR HTTP 403 | text/html; charset=iso-8859-1 | 199 bytes | https://www.investinperu.pe/robots.txt
+[2026-11-27 18:25:12]    www.investinperu.pe: sin robots.txt utilizable (no hay reglas declaradas)
+[2026-11-27 18:25:13] robots www.mef.gob.pe: OK 200 | text/plain; charset=UTF-8 | 872 bytes | https://www.mef.gob.pe/robots.txt
+[2026-11-27 18:25:14]    guardado en datos_crudos/robots_mef.txt
+[2026-11-27 18:25:14] robots www.worldbank.org: OK 200 | text/plain;charset=iso-8859-1 | 1,505 bytes | https://www.worldbank.org/robots.txt
+[2026-11-27 18:25:16]    guardado en datos_crudos/robots_worldbank.txt
+[2026-11-27 18:25:16] === ETAPA 2: prueba de fuentes ===
+[2026-11-27 18:25:16] BM_API_PPI_transporte: OK 200 | application/json;charset=utf-8 | 15,973 bytes | https://api.worldbank.org/v2/country/PER/indicator/IE.PPI.TRAN.CD?format=json&per_page=100
+[2026-11-27 18:25:18] CKAN_busqueda_APP: ERROR HTTP 404 | text/html; charset=utf-8 | 22,150 bytes | https://www.datosabiertos.gob.pe/api/3/action/package_search?q=asociaciones%20publico%20privadas&rows=20
+[2026-11-27 18:25:20] CKAN_busqueda_proinversion: ERROR HTTP 404 | text/html; charset=utf-8 | 22,112 bytes | https://www.datosabiertos.gob.pe/api/3/action/package_search?q=proinversion&rows=20
+[2026-11-27 18:25:23] PPI_STATA_completo: OK 200 | application/x-stata-dta; version=14 | 14,540,870 bytes | https://www.worldbank.org/content/dam/PPI/documents/2024-PPI-Full-DTA.dta
+[2026-11-27 18:25:25] MEF_indice_contratos_APP_PA: OK 200 | application/pdf | 478,563 bytes | https://www.mef.gob.pe/contenidos/inv_privada/normas/app/Indice_Contratos_APP_PA.pdf
+[2026-11-27 18:25:31] ProInversion_ficha_proyecto_665: ERROR HTTP 404 | text/html; charset=UTF-8 | 444,150 bytes | https://www.investinperu.pe/es/app/DatosProyecto?idAPProyecto=665
+[2026-11-27 18:25:34] ProInversion_cartera_pdf: OK 200 | application/pdf | 6,165,132 bytes | https://www.investinperu.pe/wp-content/uploads/2025/03/cartera-app-y-pa-esp-2.pdf
+[2026-11-27 18:25:36] === ETAPA 3: validación del archivo PPI ===
+[2026-11-27 18:25:36] PPI válido: 11,640 filas x 53 columnas -> datos_crudos/ppi_full_2024.dta
+[2026-11-27 18:25:36] === ETAPA 4: exploración de la PPI ===
+[2026-11-27 18:25:36] Columnas: ID, IY, country, Region, income, IDA, FCY, FCM, type, stype, status_n, sector, ssector, Segment, period, GGC, VDGS, TIGS, VIGS, private, fees, physical, investment, capacity, pcapacity, technol, bid_crit, CAM, numberb, PRS, OSR, Description, FundingYear, debt, equity, c_debt, m_debt, b_debt, i_debt, p_debt, intl_debt, l_debt, UP, PublicDisclosure, bordercountries, shareborder, CPI2024, Check, CapacityDollar, name, MLS, BS, PPP
+[2026-11-27 18:25:36] Columnas candidatas a país: ['country']
+[2026-11-27 18:25:36]    'country': 133 valores distintos; representación de Perú: []
+[2026-11-27 18:25:36] No se identificó a Perú en las columnas candidatas: revisar la lista de columnas.
+[2026-11-27 18:25:36] Fin de la verificación.

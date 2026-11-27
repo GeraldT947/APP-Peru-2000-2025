@@ -1,0 +1,184 @@
+DIAGNOSTICO DE FUENTES — hora local America/Lima
+Inicio Perú: 2026-11-27 14:07:39 -05
+Inicio UTC: 2026-11-27 19:07:39 UTC
+FECHA_INICIO=2000-01-01 | FECHA_CORTE=2024-12-31
+User-Agent=UNCP-Finanzas1-TorresCondor/2.0 (investigacion academica; e_2024200534A@uncp.edu.pe)
+
+[2026-11-27 14:07:39 -05] === ETAPA 1: robots.txt ===
+[2026-11-27 14:07:40 -05] robots api.worldbank.org: HTTP 404 | application/json | 54 bytes | https://api.worldbank.org/robots.txt
+[2026-11-27 14:07:41 -05]    api.worldbank.org: robots.txt devuelve 404; no se encontraron reglas
+[2026-11-27 14:07:42 -05] robots www.datosabiertos.gob.pe: HTTP 200 | text/plain | 2,211 bytes | https://www.datosabiertos.gob.pe/robots.txt
+[2026-11-27 14:07:44 -05]    guardado: datos_crudos/robots_datosabiertos.txt | SHA256=b86283299b4a1ca0b213d5646d4823de57a0c94129d906286bdfc9000a2af27e
+[2026-11-27 14:07:45 -05] robots www.investinperu.pe: HTTP 403 | text/html; charset=iso-8859-1 | 199 bytes | https://www.investinperu.pe/robots.txt
+[2026-11-27 14:07:46 -05]    www.investinperu.pe: robots.txt devuelve 403; criterio conservador: BLOQUEAR todas las rutas
+[2026-11-27 14:07:46 -05] robots www.mef.gob.pe: HTTP 200 | text/plain; charset=UTF-8 | 872 bytes | https://www.mef.gob.pe/robots.txt
+[2026-11-27 14:07:48 -05]    guardado: datos_crudos/robots_mef.txt | SHA256=b28ec87a3c53da39e50090ad9533ba83ea93432f638f1657a0919f6850691c9f
+[2026-11-27 14:07:48 -05] robots www.worldbank.org: HTTP 200 | text/plain;charset=iso-8859-1 | 1,505 bytes | https://www.worldbank.org/robots.txt
+[2026-11-27 14:07:49 -05]    guardado: datos_crudos/robots_worldbank.txt | SHA256=5c36a22fe5b1a380eec660d48c98cc850aa242bb0ca9c5a817a4b49ca621f186
+[2026-11-27 14:07:49 -05] === ETAPA 2: prueba de fuentes ===
+[2026-11-27 14:07:49 -05] BM_API_PPI_transporte: HTTP 200 | application/json;charset=utf-8 | 15,973 bytes | https://api.worldbank.org/v2/country/PER/indicator/IE.PPI.TRAN.CD?format=json&per_page=100
+[2026-11-27 14:07:52 -05] PPI_STATA_completo: HTTP 200 | application/x-stata-dta; version=14 | 14,540,870 bytes | https://www.worldbank.org/content/dam/PPI/documents/2024-PPI-Full-DTA.dta
+[2026-11-27 14:07:54 -05] MEF_indice_contratos_APP_PA: HTTP 200 | application/pdf | 478,563 bytes | https://www.mef.gob.pe/contenidos/inv_privada/normas/app/Indice_Contratos_APP_PA.pdf
+[2026-11-27 14:07:56 -05] CKAN_busqueda_APP: HTTP 404 | text/html; charset=utf-8 | 22,150 bytes | https://www.datosabiertos.gob.pe/api/3/action/package_search?q=asociaciones%20publico%20privadas&rows=20
+[2026-11-27 14:07:58 -05] CKAN_busqueda_proinversion: HTTP 404 | text/html; charset=utf-8 | 22,112 bytes | https://www.datosabiertos.gob.pe/api/3/action/package_search?q=proinversion&rows=20
+[2026-11-27 14:08:00 -05] ProInversion_ficha_proyecto_665: OMITIDA por política robots/error del dominio -> https://www.investinperu.pe/es/app/DatosProyecto?idAPProyecto=665
+[2026-11-27 14:08:00 -05] ProInversion_cartera_pdf: OMITIDA por política robots/error del dominio -> https://www.investinperu.pe/wp-content/uploads/2025/03/cartera-app-y-pa-esp-2.pdf
+[2026-11-27 14:08:00 -05] API Banco Mundial: JSON válido | registros=66 | años con valor=22 | rango=1994–2023
+[2026-11-27 14:08:00 -05] API cruda guardada: datos_crudos/bm_ppi_transporte_peru.json | SHA256=3d5d1332bb92e7ca99db06e66211ccec96c610df3c2b911d4ab1409a8d9953fc
+[2026-11-27 14:08:00 -05] PDF MEF válido y guardado: datos_crudos/indice_contratos_APP_PA.pdf | SHA256=abb39334df37f9b3c7013c730d99996202a9fbf25a26773628b365ceba7c2c14
+[2026-11-27 14:08:00 -05] === ETAPA 3: validación y lectura PPI ===
+[2026-11-27 14:08:00 -05] PPI descargada: datos_crudos/ppi_full_2024.dta | SHA256=c2d1b49be329a16a2de4451388090a0a38f6a2965ae3645ad462223c7f428a13
+[2026-11-27 14:08:00 -05] PPI válida: 11,640 filas x 53 columnas
+[2026-11-27 14:08:00 -05] Variable -> conjunto de etiquetas: {'country': 'country', 'Region': 'Region', 'income': 'income', 'IDA': 'IDA', 'FCM': 'FCM', 'type': 'type', 'stype': 'stype', 'status_n': 'status_n', 'sector': 'sector', 'ssector': 'ssector', 'Segment': 'Segment', 'GGC': 'GGC', 'TIGS': 'TIGS', 'capacity': 'capacity', 'technol': 'technol', 'bid_crit': 'bid_', 'CAM': 'CAM', 'PRS': 'PRS', 'OSR': 'OSR', 'UP': 'UP', 'PublicDisclosure': 'PublicDisclosure', 'shareborder': 'shareborder', 'MLS': 'MLS', 'BS': 'BS', 'PPP': 'PPP'}
+[2026-11-27 14:08:00 -05] === ETAPA 4: metadatos y detección de Perú ===
+[2026-11-27 14:08:00 -05] Columnas: ID, IY, country, Region, income, IDA, FCY, FCM, type, stype, status_n, sector, ssector, Segment, period, GGC, VDGS, TIGS, VIGS, private, fees, physical, investment, capacity, pcapacity, technol, bid_crit, CAM, numberb, PRS, OSR, Description, FundingYear, debt, equity, c_debt, m_debt, b_debt, i_debt, p_debt, intl_debt, l_debt, UP, PublicDisclosure, bordercountries, shareborder, CPI2024, Check, CapacityDollar, name, MLS, BS, PPP
+[2026-11-27 14:08:00 -05] ETIQUETA_VARIABLE | ID | Project ID
+[2026-11-27 14:08:00 -05] ETIQUETA_VARIABLE | IY | Investment Year
+[2026-11-27 14:08:00 -05] ETIQUETA_VARIABLE | country | Country
+[2026-11-27 14:08:00 -05] ETIQUETA_VARIABLE | Region | Region
+[2026-11-27 14:08:00 -05] ETIQUETA_VARIABLE | income | Income Group
+[2026-11-27 14:08:00 -05] ETIQUETA_VARIABLE | IDA | IDA Status
+[2026-11-27 14:08:00 -05] ETIQUETA_VARIABLE | FCY | Financial Closure Year
+[2026-11-27 14:08:00 -05] ETIQUETA_VARIABLE | FCM | Financial Closure Month
+[2026-11-27 14:08:00 -05] ETIQUETA_VARIABLE | type | Type of PPI
+[2026-11-27 14:08:00 -05] ETIQUETA_VARIABLE | stype | Subtype of PPI
+[2026-11-27 14:08:00 -05] ETIQUETA_VARIABLE | status_n | Project Status
+[2026-11-27 14:08:00 -05] ETIQUETA_VARIABLE | sector | Primary Sector
+[2026-11-27 14:08:00 -05] ETIQUETA_VARIABLE | ssector | Subsector
+[2026-11-27 14:08:00 -05] ETIQUETA_VARIABLE | Segment | Segment
+[2026-11-27 14:08:00 -05] ETIQUETA_VARIABLE | period | Contract Period
+[2026-11-27 14:08:00 -05] ETIQUETA_VARIABLE | GGC | Govt Granting Contract
+[2026-11-27 14:08:00 -05] ETIQUETA_VARIABLE | VDGS | Value of Direct Govt Support
+[2026-11-27 14:08:00 -05] ETIQUETA_VARIABLE | TIGS | Type of Indirect Govt Support
+[2026-11-27 14:08:00 -05] ETIQUETA_VARIABLE | VIGS | Value of Indirect Govt Support
+[2026-11-27 14:08:00 -05] ETIQUETA_VARIABLE | private | Private Ownership (%)
+[2026-11-27 14:08:00 -05] ETIQUETA_VARIABLE | fees | Fees to Government (Current USDm)
+[2026-11-27 14:08:00 -05] ETIQUETA_VARIABLE | physical | Investment in Physical Assets (Current USDm)
+[2026-11-27 14:08:00 -05] ETIQUETA_VARIABLE | investment | Total Investment (Current USDm)
+[2026-11-27 14:08:00 -05] ETIQUETA_VARIABLE | capacity | Capacity Type
+[2026-11-27 14:08:00 -05] ETIQUETA_VARIABLE | pcapacity | Planned Capacity
+[2026-11-27 14:08:00 -05] ETIQUETA_VARIABLE | technol | Technology
+[2026-11-27 14:08:00 -05] ETIQUETA_VARIABLE | bid_crit | Bid Criteria
+[2026-11-27 14:08:00 -05] ETIQUETA_VARIABLE | CAM | Contract Award Method
+[2026-11-27 14:08:00 -05] ETIQUETA_VARIABLE | numberb | Number of Bids
+[2026-11-27 14:08:00 -05] ETIQUETA_VARIABLE | PRS | Primary Revenue Source
+[2026-11-27 14:08:00 -05] ETIQUETA_VARIABLE | OSR | Other Sources of Revenue
+[2026-11-27 14:08:00 -05] ETIQUETA_VARIABLE | Description | Description
+[2026-11-27 14:08:00 -05] ETIQUETA_VARIABLE | FundingYear | FundingYear
+[2026-11-27 14:08:00 -05] ETIQUETA_VARIABLE | debt | Debt Funding
+[2026-11-27 14:08:00 -05] ETIQUETA_VARIABLE | equity | Equity Funding
+[2026-11-27 14:08:00 -05] ETIQUETA_VARIABLE | c_debt | Commerical Debt
+[2026-11-27 14:08:00 -05] ETIQUETA_VARIABLE | m_debt | Multilateral Debt
+[2026-11-27 14:08:00 -05] ETIQUETA_VARIABLE | b_debt | Bilateral Debt
+[2026-11-27 14:08:00 -05] ETIQUETA_VARIABLE | i_debt | Institutional Debt
+[2026-11-27 14:08:00 -05] ETIQUETA_VARIABLE | p_debt | Public Debt
+[2026-11-27 14:08:00 -05] ETIQUETA_VARIABLE | intl_debt | International Debt
+[2026-11-27 14:08:00 -05] ETIQUETA_VARIABLE | l_debt | Local Debt
+[2026-11-27 14:08:00 -05] ETIQUETA_VARIABLE | UP | Unsolicited Proposal
+[2026-11-27 14:08:00 -05] ETIQUETA_VARIABLE | PublicDisclosure | Public Disclosure
+[2026-11-27 14:08:00 -05] ETIQUETA_VARIABLE | bordercountries | bordercountries
+[2026-11-27 14:08:00 -05] ETIQUETA_VARIABLE | shareborder | shareborder
+[2026-11-27 14:08:00 -05] ETIQUETA_VARIABLE | CPI2024 | CPI2024
+[2026-11-27 14:08:00 -05] ETIQUETA_VARIABLE | Check | Check
+[2026-11-27 14:08:00 -05] ETIQUETA_VARIABLE | CapacityDollar | CapacityDollar
+[2026-11-27 14:08:00 -05] ETIQUETA_VARIABLE | name | Project Name
+[2026-11-27 14:08:00 -05] ETIQUETA_VARIABLE | MLS | Multilateral Support
+[2026-11-27 14:08:00 -05] ETIQUETA_VARIABLE | BS | Bilateral Support
+[2026-11-27 14:08:00 -05] ETIQUETA_VARIABLE | PPP | PPP Project
+[2026-11-27 14:08:00 -05] Columnas candidatas a país: ['country']
+[2026-11-27 14:08:00 -05] PAIS | country | tipo=int16 | distintos=133 | etiquetas_peru=[np.int32(98)] | filas_peru=260
+[2026-11-27 14:08:00 -05] Perú identificado en 'country': 260 filas originales
+[2026-11-27 14:08:00 -05] Frecuencias calculadas sobre 184 proyectos únicos (ID)
+[2026-11-27 14:08:00 -05] --- type: etiqueta variable='Type of PPI'
+[2026-11-27 14:08:00 -05] Frecuencias (código -> etiqueta):
+type
+Greenfield project               128
+Brownfield                        37
+Divestiture                       17
+Management and lease contract      1
+Not Available                      1
+[2026-11-27 14:08:00 -05] --- stype: etiqueta variable='Subtype of PPI'
+[2026-11-27 14:08:00 -05] Frecuencias (código -> etiqueta):
+stype
+Build, operate, and transfer                  57
+Build, own, and operate                       38
+Other/NA                                      26
+Build, rehabilitate, operate, and transfer    24
+Partial                                       12
+Merchant                                      12
+Rehabilitate, operate, and transfer            9
+Full                                           5
+Lease contract                                 1
+[2026-11-27 14:08:00 -05] --- status_n: etiqueta variable='Project Status'
+[2026-11-27 14:08:00 -05] Frecuencias (código -> etiqueta):
+status_n
+Active        177
+Cancelled       5
+Distressed      1
+Concluded       1
+[2026-11-27 14:08:00 -05] --- sector: etiqueta variable='Primary Sector'
+[2026-11-27 14:08:00 -05] Frecuencias (código -> etiqueta):
+sector
+Energy                119
+Transport              46
+ICT                    10
+Water and sewerage      9
+[2026-11-27 14:08:00 -05] --- ssector: etiqueta variable='Subsector'
+[2026-11-27 14:08:00 -05] Frecuencias (código -> etiqueta):
+ssector
+Electricity        114
+Toll Roads          22
+Seaports            11
+Telecom              9
+Railroads            7
+Airports             6
+Treatment plant      6
+Natural Gas          5
+Water Utility        3
+Data Center          1
+[2026-11-27 14:08:00 -05] --- GGC: etiqueta variable='Govt Granting Contract'
+[2026-11-27 14:08:00 -05] Frecuencias (código -> etiqueta):
+GGC
+Federal    131
+NA          49
+Local        4
+[2026-11-27 14:08:00 -05] --- UP: etiqueta variable='Unsolicited Proposal'
+[2026-11-27 14:08:00 -05] Frecuencias (código -> etiqueta):
+UP
+No     174
+Yes     10
+[2026-11-27 14:08:00 -05] --- bid_crit: etiqueta variable='Bid Criteria'
+[2026-11-27 14:08:00 -05] Frecuencias (código -> etiqueta):
+bid_crit
+Not Available                                 99
+Lowest tariff                                 23
+Not Applicable                                22
+Lowest cost of construction or operation      11
+Lowest government payments                    11
+Highest new investment                         6
+Other                                          5
+Lowest subsidy required                        3
+Highest price paid to government               2
+Highest % of revenue share with government     2
+[2026-11-27 14:08:00 -05] --- period ('Contract Period'): no nulos=114 | descriptivos={'count': 114.0, 'mean': 25.48, 'std': 5.85, 'min': 7.0, '25%': 20.0, '50%': 25.0, '75%': 30.0, 'max': 40.0}
+[2026-11-27 14:08:00 -05] --- investment ('Total Investment (Current USDm)'): no nulos=180 | descriptivos={'count': 180.0, 'mean': 225.11, 'std': 522.1, 'min': 0.7, '25%': 45.0, '50%': 108.65, '75%': 235.0, 'max': 6445.0}
+[2026-11-27 14:08:00 -05] --- physical ('Investment in Physical Assets (Current USDm)'): no nulos=182 | descriptivos={'count': 182.0, 'mean': 204.87, 'std': 510.23, 'min': 0.0, '25%': 33.12, '50%': 100.0, '75%': 227.0, 'max': 6445.0}
+[2026-11-27 14:08:00 -05] --- private ('Private Ownership (%)'): no nulos=177 | descriptivos={'count': 177.0, 'mean': 96.36, 'std': 12.98, 'min': 30.0, '25%': 100.0, '50%': 100.0, '75%': 100.0, 'max': 100.0}
+[2026-11-27 14:08:00 -05] --- numberb ('Number of Bids'): no nulos=48 | descriptivos={'count': 48.0, 'mean': 3.48, 'std': 2.81, 'min': 1.0, '25%': 1.75, '50%': 3.0, '75%': 5.0, 'max': 17.0}
+[2026-11-27 14:08:00 -05] Filas de Perú exportadas para diagnóstico (CSV; el .dta crudo permanece intacto).
+[2026-11-27 14:08:00 -05] === ETAPA 5: diagnóstico de identificadores y tiempo ===
+[2026-11-27 14:08:00 -05] UNIDAD PROYECTO | filas=260 | ID únicos=184 | ID repetidos=23 | máximo filas por ID=17
+[2026-11-27 14:08:00 -05] IY | no nulos=260 | rango=1990–2024 | años distintos=31
+[2026-11-27 14:08:00 -05] FCY | no nulos=260 | rango=1990–2024 | años distintos=31
+[2026-11-27 14:08:00 -05] ID con más de un IY: 23
+[2026-11-27 14:08:00 -05] ID con más de un FCY: 0
+[2026-11-27 14:08:00 -05] ID con más de un monto investment: 19
+[2026-11-27 14:08:00 -05] Duplicados ID-IY: 0 filas involucradas (0 pares)
+[2026-11-27 14:08:00 -05] FCY: 0 ID con varios FCY -> se usa el mínimo
+[2026-11-27 14:08:00 -05] Proyectos 2000-2024 sin monto informado: 2 (no se imputan)
+[2026-11-27 14:08:00 -05] Serie FCY creada: proyectos únicos por año de cierre financiero; cada ID se cuenta UNA sola vez, en su primer año de cierre.
+[2026-11-27 14:08:00 -05] ID con varios IY: 23 | de ellos con el mismo monto en todos los IY (posible total repetido): 4
+[2026-11-27 14:08:00 -05] NO se genera la serie IY: hay proyectos con el mismo monto repetido en varios años. Sumarlos contaría la inversión varias veces. Usar la serie por FCY (monto total una vez por proyecto) hasta confirmar la etiqueta de investment.
+[2026-11-27 14:08:00 -05] CONTROL: filas Perú=260; proyectos únicos ID=184; proyectos con FCY 2000-2024=155 (debe ser <= ID únicos; la diferencia son cierres fuera del periodo)
+[2026-11-27 14:08:00 -05] Etiquetas de variables temporales/monto: IY='Investment Year' | FCY='Financial Closure Year' | investment='Total Investment (Current USDm)'
+[2026-11-27 14:08:00 -05] Fin de la verificación.

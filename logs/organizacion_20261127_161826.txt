@@ -1,0 +1,22 @@
+Organización del proyecto - 2026-11-27 16:18:26 -05 - modo APLICAR
+Raíz: /content/APP-Peru-2000-2025
+AÑADIDO a .gitignore: *.env.local, .ipynb_checkpoints/, sample_data/, datos_crudos/*.dta, *.aux, *.bbl, *.bcf, *.blg, *.run.xml, *.out
+--- Entregables exigidos ---
+[OK] codigo/01_extraccion_api.py
+[OK] codigo/02_scraping_web.py
+[OK] codigo/03_limpieza_datos.py
+[OK] codigo/04_analisis.py
+[OK] datos_crudos/datos_crudos_2024200534A_api.csv
+[OK] datos_crudos/datos_crudos_2024200534A_ppi.csv
+[OK] datos_procesados/datos_procesados_2024200534A.csv
+[OK] salidas/tabla6_regresiones.csv
+[OK] salidas/figura1_serie_anual.png
+[OK] salidas/hash_sha256.txt
+[OK] diccionario_variables.md
+[OK] README.md
+[OK] requirements.txt
+[OK] .env.example
+[OK] log_ejecucion.txt
+[OK] incidencias_fuente.md
+SHA-256 base A: 7277fea4e964b4bdec356fbd314421709e546f721c5ee59d4b0be27c314cbde7 | coincide con README: sí
+Resumen: 0 movidos, 0 omitidos

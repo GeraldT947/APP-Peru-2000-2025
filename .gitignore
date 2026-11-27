@@ -221,3 +221,14 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+*.env.local
+.ipynb_checkpoints/
+sample_data/
+datos_crudos/*.dta
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.run.xml
+*.out
