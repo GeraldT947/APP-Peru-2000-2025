@@ -42,9 +42,9 @@ ProInversión informa 144 APP adjudicadas entre 2002 y 2025. Se trabaja con la p
 
 ## 5. Comunicación con el docente
 
-| Fecha | Canal | Contenido | Respuesta |
-|---|---|---|---|
-| [COMPLETAR] | [grupo del curso / ADESA] | Aviso de bloqueo de ProInversión, 404 de CKAN, uso de fuentes del Banco Mundial y población de 147 APP | [COMPLETAR] |
-
-Nota: el plazo de cinco días para pedir una sustitución de fuente (numeral 2.4.3) había vencido
-al detectarse las incidencias (27-11-2026). Se informa por transparencia.
+Las incidencias se detectaron el 27-11-2026, después de vencido el plazo de cinco días del
+numeral 2.4.3 para pedir la sustitución de fuente. No se presentó una solicitud formal de
+sustitución. Las vías usadas (API del Banco Mundial y descarga programática de la PPI) cumplen
+el requisito del numeral 2.4.1 con fuentes oficiales: el Banco Mundial figura entre las API
+sugeridas de la consigna y la PPI figura en la vía 1 del temario. Este registro y la sección de
+limitaciones del artículo documentan la incidencia de forma transparente.
