@@ -1,0 +1,301 @@
+% =====================================================================
+% Artículo científico — Finanzas I (055D), UNCP, 2026-II
+% Autor: TORRES CONDOR GERALD LUIS (2024200534A) · Tema 53
+% Compilar en Overleaf: Menú > Compiler: pdfLaTeX; Bibliografía: Biber.
+% Subir al proyecto: main.tex, referencias.bib y la carpeta salidas/ (tablas .tex y figuras .png).
+% Extensión exigida: 25 a 30 páginas. Presupuesto orientativo por sección en cada comentario.
+% =====================================================================
+\documentclass[stu,12pt,a4paper,floatsintext,donotrepeattitle]{apa7}
+
+\usepackage[spanish,es-noquoting]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage{csquotes}
+\usepackage[style=apa,backend=biber]{biblatex}
+\addbibresource{referencias.bib}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{url}
+
+\title{Asociaciones público-privadas adjudicadas en el Perú: monto, plazo y sector, 2000--2024}
+\shorttitle{APP en el Perú: monto, plazo y sector}
+\author{Gerald Luis Torres Condor}
+\affiliation{Facultad de Economía, Universidad Nacional del Centro del Perú}
+\course{Finanzas I (055D)}
+\professor{Mg. Ciro Iván Machacuay Meza}
+\duedate{1 de diciembre de 2026}
+
+% ---------------------------------------------------------------------
+% RESUMEN (máx. 250 palabras). ESCRIBIR AL FINAL, cuando el resto esté cerrado.
+% Estructura: objetivo, datos y método, resultado principal, conclusión.
+% ---------------------------------------------------------------------
+\abstract{[REDACTAR AL FINAL. Debe mencionar: 147 APP con cierre financiero 2000--2024 (PPI, Banco Mundial);
+extracción automatizada mediante API y descarga programática; MCO con errores robustos;
+asociación positiva moderada entre plazo y monto; diferencias sectoriales descriptivas;
+ausencia de asociación con el periodo y el ciclo macroeconómico; carácter no causal.]}
+\keywords{asociaciones público-privadas, inversión en infraestructura, contratos de concesión, Perú, PPI}
+
+\begin{document}
+\maketitle
+
+% English version (exigida: título, abstract y keywords en inglés)
+\section*{Public-Private Partnerships Awarded in Peru: Amount, Term, and Sector, 2000--2024}
+\noindent\textbf{Abstract.} [WRITE LAST: English version of the Spanish abstract.]
+
+\noindent\textit{Keywords:} public-private partnerships, infrastructure investment, concession contracts, Peru, PPI
+
+% =====================================================================
+\section{Introducción}
+% ~3 páginas. REDACCIÓN PROPIA. Estructura sugerida (un párrafo cada punto):
+% (1) Brecha de infraestructura del Perú y papel de las APP como mecanismo de financiamiento.
+% (2) Magnitud: ProInversión informa 144 APP adjudicadas entre 2002 y 2025 \parencite{proinversion2025}.
+% (3) Problema: se conoce el volumen agregado, pero poco sobre qué características de los
+%     contratos se asocian con su tamaño.
+% (4) Pregunta de investigación y objetivo general (copiar del proyecto).
+% (5) Aporte: base propia, reproducible, construida con extracción automatizada.
+% (6) Estructura del artículo.
+[REDACTAR]
+
+% =====================================================================
+\section{Antecedentes}
+% ~6 páginas. REDACCIÓN PROPIA con referencias 2022--2026 (estado del arte de 4 años).
+\subsection{Marco conceptual: las APP y la asignación de riesgos}
+% Definición legal en el Perú \parencite{ley32441,dl1362}; diferencia con privatización y
+% con obra pública; modalidades (BOT, BOO, rehabilitación); cofinanciadas y autofinanciadas.
+[REDACTAR]
+\subsection{Plazo contractual y recuperación de la inversión}
+% Por qué la teoría espera que plazo y monto vayan juntos: el plazo es el periodo de
+% recuperación del capital (lógica de valor presente / anualidad, tema del curso).
+[REDACTAR]
+\subsection{Evidencia empírica reciente}
+% Estudios internacionales y latinoamericanos sobre determinantes del tamaño o de la
+% inversión en APP/PPI (2022--2026). Agrupar por hallazgo, no resumir uno por uno.
+[REDACTAR]
+\subsection{Las APP en el Perú}
+% Evolución institucional, sectores, ProInversión, MEF, Registro Nacional de Contratos.
+[REDACTAR]
+
+% =====================================================================
+\section{Materiales y métodos}
+% ~5 páginas. BORRADOR TÉCNICO: reescribir con palabras propias (Turnitin <= 10 %).
+
+\subsection{Diseño}
+La investigación es cuantitativa, no experimental, de alcance descriptivo y correlacional.
+La unidad de análisis es el proyecto de APP y la población corresponde a todas las APP del
+Perú con cierre financiero entre 2000 y 2024 registradas en la base PPI. No se trabaja con
+una muestra: se analiza la población completa disponible en la fuente.
+
+\subsection{Fuentes de datos y procedimiento de extracción}
+La base se construyó con dos vías automatizadas, ejecutadas en Python desde Google Colab
+el 27 de noviembre de 2026, con parámetros de consulta fijos
+(\texttt{FECHA\_INICIO} = 2000-01-01 y \texttt{FECHA\_CORTE} = 2024-12-31).
+
+\textit{Vía 1, API.} El script \texttt{01\_extraccion\_api.py} consulta la API REST de los
+World Development Indicators \parencite{bancomundial2026wdi} y descarga, para el Perú,
+el crecimiento del PBI real, la inflación, el tipo de cambio oficial, la formación bruta
+de capital fijo y el PBI en dólares corrientes, además del índice de precios al consumidor
+de Estados Unidos, que se emplea como deflactor. Se descartaron los indicadores agregados de
+participación privada (IE.PPI.*), porque se elaboran con la misma base PPI y no aportarían
+información independiente.
+
+\textit{Vía 2, descarga programática.} El script \texttt{02\_scraping\_web.py} descarga el
+archivo Stata de la base Private Participation in Infrastructure \parencite{bancomundial2024ppi}
+desde su URL oficial, comprueba que el contenido sea un archivo Stata válido, lo conserva sin
+cambios y lo convierte a CSV mediante código.
+
+Antes de cada solicitud se consultó el archivo robots.txt del dominio, se declaró un
+User-Agent identificable y se mantuvo una pausa de 1,5 segundos entre solicitudes. Se
+evaluaron además el portal de ProInversión y la API CKAN de Datos Abiertos del Perú: el
+primero respondió con el código HTTP 403 y la segunda con el código 404, por lo que se
+descartaron y se documentaron en el registro de incidencias. Dos descargas independientes
+de la base PPI produjeron el mismo resumen criptográfico SHA-256, lo que respalda la
+reproducibilidad de la extracción.
+
+\subsection{Depuración y construcción de variables}
+El script \texttt{03\_limpieza\_datos.py} aplica reglas explícitas y registra el efecto de
+cada una. De los 184 proyectos del Perú en la PPI, se conservaron los 155 clasificados por el
+Banco Mundial como proyectos APP (\textit{PPP Project}); se excluyeron 29 privatizaciones y
+centrales eléctricas \textit{merchant}, que no implican un contrato de largo plazo con el
+Estado. Al limitar el periodo a 2000--2024 quedaron 147 APP.
+
+La base PPI registra a cada proyecto en tantas filas como años con inversión informada. Para
+medir el monto comprometido en la adjudicación se tomó la inversión del año de cierre
+financiero, y la suma de todos los tramos se conservó como variable alternativa. Los montos se
+expresaron en millones de dólares de 2024 con el índice de precios al consumidor de Estados
+Unidos, aplicado a cada tramo según su año. Las variables macroeconómicas se unieron por el año
+de cierre financiero. No se imputaron datos faltantes y los valores atípicos se identificaron
+con la regla de Tukey sobre el logaritmo del monto, sin eliminarlos. El Anexo~\ref{anexo}
+resume el diccionario de variables.
+
+\subsection{Estrategia de análisis}
+Primero se describen los montos por sector, subtipo contractual y periodo, y se comparan los
+grupos con la prueba de Kruskal-Wallis, que no supone normalidad. La relación entre plazo y
+monto se mide con la correlación de Spearman. Después se estima, por mínimos cuadrados
+ordinarios,
+\begin{equation}
+\ln(M_i) = \beta_0 + \beta_1 \, P_i + \boldsymbol{\gamma}' \mathbf{S}_i
+          + \boldsymbol{\delta}' \mathbf{C}_i + \boldsymbol{\theta}' \mathbf{X}_{t(i)} + \varepsilon_i,
+\end{equation}
+donde $M_i$ es el monto comprometido de la APP $i$ en dólares de 2024, $P_i$ el plazo
+contractual en años, $\mathbf{S}_i$ los indicadores de sector, $\mathbf{C}_i$ los de subtipo
+contractual y $\mathbf{X}_{t(i)}$ las condiciones macroeconómicas del año de cierre $t$.
+Con la forma logarítmica, $100(e^{\beta_1}-1)$ se interpreta como la variación porcentual del
+monto asociada a un año adicional de plazo. Los errores estándar son robustos a
+heterocedasticidad (HC3), adecuados para muestras pequeñas. Como las variables
+macroeconómicas toman un único valor por año, se estimaron también errores agrupados por año
+de cierre. La robustez se evalúa excluyendo la generación eléctrica, excluyendo los atípicos y
+usando el monto total de todos los tramos. Los coeficientes se interpretan como asociaciones
+condicionales y no como efectos causales.
+
+% =====================================================================
+\section{Resultados}
+% ~5 páginas. BORRADOR: cifras tomadas de salidas/ (ejecución del 27-11-2026). Reescribir.
+
+\subsection{Caracterización de las APP}
+Entre 2000 y 2024 cerraron financieramente 147 APP en el Perú, con un monto comprometido de
+46\,014 millones de dólares de 2024 entre las 142 que informan monto. La Tabla~\ref{tab:sector}
+muestra que energía reúne el mayor número de proyectos (94), pero transporte, con 40 proyectos,
+concentra la mayor parte del monto (49,5~\%). El monto mediano de transporte (330,7 millones)
+casi triplica el de energía (121,7 millones). Las diferencias entre sectores son
+estadísticamente significativas (Kruskal-Wallis, $H = 15,87$; $p < 0,001$; Tabla~\ref{tab:pruebas}).
+
+\begin{table}[htbp]
+\caption{APP con cierre financiero 2000--2024, por sector}
+\label{tab:sector}
+\centering
+\input{salidas/tabla2_por_sector.tex}
+\par\smallskip
+{\small\raggedright\textit{Nota.} Montos en millones de USD de 2024. \enquote{Con plazo}: proyectos con plazo informado.
+Elaboración propia con datos de \textcite{bancomundial2024ppi} y \textcite{bancomundial2026wdi}.\par}
+\end{table}
+
+Por subtipo contractual, los contratos BOT agrupan el mayor monto (47,5~\%), mientras que los de
+rehabilitación tienen la mediana más alta (291,5 millones). Sin embargo, las diferencias entre
+subtipos no son significativas ($H = 6,07$; $p = 0,108$; Tabla~\ref{tab:subtipo}).
+
+\begin{table}[htbp]
+\caption{APP con cierre financiero 2000--2024, por subtipo contractual}
+\label{tab:subtipo}
+\centering
+\resizebox{\textwidth}{!}{\input{salidas/tabla3_por_subtipo.tex}}
+\par\smallskip
+{\small\raggedright\textit{Nota.} BOT: construir, operar y transferir; BOO: construir, poseer y operar. Elaboración propia.\par}
+\end{table}
+
+En el tiempo, el periodo 2008--2015 concentra 77 de las 147 APP y el 65,4~\% del monto
+(Figura~\ref{fig:serie}; Tabla~\ref{tab:periodo}). El monto mediano por proyecto desciende de
+278,2 millones (2000--2007) a 133,3 millones (2016--2024), pero la diferencia no es
+significativa ($H = 2,40$; $p = 0,301$). Lo que varió entre periodos fue principalmente el número
+de proyectos, no su tamaño típico.
+
+\begin{table}[htbp]
+\caption{APP con cierre financiero 2000--2024, por periodo}
+\label{tab:periodo}
+\centering
+\input{salidas/tabla4_por_periodo.tex}
+\par\smallskip
+{\small\raggedright\textit{Nota.} Montos en millones de USD de 2024. Elaboración propia.\par}
+\end{table}
+
+\begin{figure}[htbp]
+\caption{Número de APP y monto comprometido por año de cierre financiero, 2000--2024}
+\label{fig:serie}
+\centering
+\includegraphics[width=\textwidth]{salidas/figura1_serie_anual.png}
+\par\smallskip
+{\small\raggedright\textit{Nota.} Elaboración propia con datos de \textcite{bancomundial2024ppi}.\par}
+\end{figure}
+
+\begin{table}[htbp]
+\caption{Pruebas no paramétricas sobre el logaritmo del monto}
+\label{tab:pruebas}
+\centering
+\input{salidas/tabla5_pruebas_no_parametricas.tex}
+\par\smallskip
+{\small\raggedright\textit{Nota.} En la última fila, el estadístico es el coeficiente rho de Spearman. Elaboración propia.\par}
+\end{table}
+
+\subsection{Plazo contractual y monto}
+El plazo y el monto se asocian positivamente (rho de Spearman $= 0,256$; $p = 0,009$;
+$n = 103$; Figura~\ref{fig:plazo}). En la regresión (Tabla~\ref{tab:reg}), el coeficiente del
+plazo se mantiene entre 0,044 y 0,070 en todas las especificaciones. En el modelo M2, cada año
+adicional de plazo se asocia con un monto alrededor de 5,5~\% mayor ($\hat\beta_1 = 0,054$;
+$p < 0,05$), manteniendo constantes el sector, el subtipo y las condiciones macroeconómicas.
+La asociación se conserva al excluir la generación eléctrica ($\hat\beta_1 = 0,070$; $p < 0,05$)
+y al usar el monto total ($\hat\beta_1 = 0,057$; $p < 0,05$), pero su precisión disminuye sin los
+atípicos ($p < 0,10$) y con errores agrupados por año ($p \approx 0,10$). En conjunto, la evidencia
+de una asociación positiva entre plazo y monto es moderada.
+
+\begin{figure}[htbp]
+\caption{Plazo contractual y logaritmo del monto comprometido, por sector}
+\label{fig:plazo}
+\centering
+\includegraphics[width=0.85\textwidth]{salidas/figura3_plazo_vs_monto.png}
+\par\smallskip
+{\small\raggedright\textit{Nota.} Solo proyectos con plazo informado ($n = 103$). Elaboración propia.\par}
+\end{figure}
+
+\subsection{Sector, subtipo y condiciones macroeconómicas}
+Al controlar por las demás variables, la energía presenta montos alrededor de 59~\% menores que
+el transporte en M1 ($p < 0,10$) y en M3 ($p < 0,05$), pero la diferencia deja de ser
+significativa en M2 y en las pruebas de robustez. El subtipo contractual y la iniciativa privada
+no muestran asociación significativa en ningún modelo. Las condiciones macroeconómicas del año
+de cierre tampoco: el crecimiento del PBI solo es significativo, al 10~\%, con errores agrupados
+por año (R4), resultado que no se repite en las demás especificaciones. Los factores de inflación
+de la varianza son menores que 3,1, lo que descarta una colinealidad severa. El poder explicativo
+es modesto ($R^2$ entre 0,15 y 0,20).
+
+\begin{table}[htbp]
+\caption{Asociación entre características de las APP y el logaritmo del monto comprometido}
+\label{tab:reg}
+\centering
+\resizebox{\textwidth}{!}{\input{salidas/tabla6_regresiones.tex}}
+\par\smallskip
+{\small\raggedright\textit{Nota.} Variable dependiente: logaritmo del monto al cierre (millones de USD de 2024).
+Errores estándar HC3 entre paréntesis; en R4, agrupados por año de cierre. Categorías base:
+transporte, BOT y 2000--2007. M1: periodo; M2: condiciones macroeconómicas; M3: sin plazo;
+R1: sin generación eléctrica; R2: sin atípicos; R3: monto total de todos los tramos.
+*** $p < 0,01$; ** $p < 0,05$; * $p < 0,10$. Asociaciones condicionales, no causales.\par}
+\end{table}
+
+% =====================================================================
+\section{Discusión}
+% ~3 páginas. REDACCIÓN PROPIA. Puntos obligatorios:
+% (1) Interpretar el plazo con la lógica de recuperación de la inversión (anualidad / VP):
+%     proyectos con más capital requieren más años para recuperarse.
+% (2) Por qué NO es causal: plazo y monto se fijan conjuntamente en el diseño del contrato
+%     (causalidad inversa / simultaneidad).
+% (3) Contrastar con la literatura de Antecedentes (coincidencias y diferencias).
+% (4) Transporte: menos proyectos pero más grandes; implicancias para el riesgo fiscal.
+% (5) Resultado nulo del ciclo macro: el tamaño depende del proyecto, no de la coyuntura.
+% (6) Limitaciones: cobertura sectorial de la PPI (sin salud, educación ni riego) y fin en 2024;
+%     definición PPP del Banco Mundial frente a la definición legal peruana; año de cierre
+%     financiero como aproximación al año de adjudicación; plazo faltante en 43 proyectos;
+%     147 APP frente a los 400 del temario (población completa de la fuente).
+[REDACTAR]
+
+% =====================================================================
+\section{Conclusiones}
+% ~1 página. Una conclusión por dimensión (sectorial, contractual, temporal) + recomendación
+% de investigación futura (p. ej., integrar el Registro Nacional de Contratos del MEF).
+[REDACTAR]
+
+% =====================================================================
+\printbibliography
+
+% =====================================================================
+\appendix
+\section{Datos y código}
+\label{anexo}
+\begin{itemize}
+  \item Repositorio: \url{[COMPLETAR enlace GitHub]}.
+  \item Endpoints: \url{https://api.worldbank.org/v2/country/{pais}/indicator/{codigo}} y
+        \url{https://www.worldbank.org/content/dam/PPI/documents/2024-PPI-Full-DTA.dta}.
+  \item Fecha de corte: 31 de diciembre de 2024. Fecha de extracción: 27 de noviembre de 2026.
+  \item SHA-256 de \texttt{datos\_procesados\_2024200534A.csv}:\\
+        \texttt{\small 7277fea4e964b4bdec356fbd314421709e546f721c5ee59d4b0be27c314cbde7}
+  \item Orden de ejecución: \texttt{01\_extraccion\_api.py}, \texttt{02\_scraping\_web.py},
+        \texttt{03\_limpieza\_datos.py}, \texttt{04\_analisis.py}.
+  \item Diccionario de variables: \texttt{diccionario\_variables.md} [INSERTAR AQUÍ UNA TABLA RESUMIDA].
+\end{itemize}
+
+\end{document}

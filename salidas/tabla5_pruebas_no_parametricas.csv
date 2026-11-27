@@ -1,0 +1,5 @@
+Agrupación,H de Kruskal-Wallis,p-valor,Grupos
+sector_g,15.867,0.0004,3
+subtipo_g,6.072,0.1082,4
+periodo,2.404,0.3005,3
+Spearman ln(monto)-plazo (n=103),0.256,0.0092,rho

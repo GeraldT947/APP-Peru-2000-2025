@@ -1,0 +1,266 @@
+[2026-11-27 14:21:32 -05] [01_api] INICIO | FECHA_INICIO=2000-01-01 | FECHA_CORTE=2024-12-31
+[2026-11-27 14:21:34 -05] [01_api] robots api.worldbank.org: HTTP 404
+[2026-11-27 14:21:34 -05] [01_api] GET https://api.worldbank.org/v2/country/PER/indicator/NY.GDP.MKTP.KD.ZG?format=json&per_page=1000&page=1&date=2000%3A2024 | HTTP 200 | 5,365 bytes | intento 1
+[2026-11-27 14:21:35 -05] [01_api] PER NY.GDP.MKTP.KD.ZG (crec_pbi): 25 filas, 25 con valor
+[2026-11-27 14:21:35 -05] [01_api] GET https://api.worldbank.org/v2/country/PER/indicator/FP.CPI.TOTL.ZG?format=json&per_page=1000&page=1&date=2000%3A2024 | HTTP 200 | 5,693 bytes | intento 1
+[2026-11-27 14:21:37 -05] [01_api] PER FP.CPI.TOTL.ZG (inflacion): 25 filas, 25 con valor
+[2026-11-27 14:21:37 -05] [01_api] GET https://api.worldbank.org/v2/country/PER/indicator/PA.NUS.FCRF?format=json&per_page=1000&page=1&date=2000%3A2024 | HTTP 200 | 5,926 bytes | intento 1
+[2026-11-27 14:21:39 -05] [01_api] PER PA.NUS.FCRF (tipo_cambio): 25 filas, 25 con valor
+[2026-11-27 14:21:39 -05] [01_api] GET https://api.worldbank.org/v2/country/PER/indicator/NE.GDI.FTOT.ZS?format=json&per_page=1000&page=1&date=2000%3A2024 | HTTP 200 | 5,765 bytes | intento 1
+[2026-11-27 14:21:40 -05] [01_api] PER NE.GDI.FTOT.ZS (fbkf_pbi): 25 filas, 25 con valor
+[2026-11-27 14:21:41 -05] [01_api] GET https://api.worldbank.org/v2/country/PER/indicator/NY.GDP.MKTP.CD?format=json&per_page=1000&page=1&date=2000%3A2024 | HTTP 200 | 5,191 bytes | intento 1
+[2026-11-27 14:21:42 -05] [01_api] PER NY.GDP.MKTP.CD (pbi_usd): 25 filas, 25 con valor
+[2026-11-27 14:21:42 -05] [01_api] GET https://api.worldbank.org/v2/country/USA/indicator/FP.CPI.TOTL?format=json&per_page=1000&page=1&date=2000%3A2024 | HTTP 200 | 5,727 bytes | intento 1
+[2026-11-27 14:21:44 -05] [01_api] USA FP.CPI.TOTL (ipc_usa): 25 filas, 25 con valor
+[2026-11-27 14:21:44 -05] [01_api] FIN | 150 filas guardadas en datos_crudos/datos_crudos_2024200534A_api.csv
+[2026-11-27 14:27:09 -05] [02_descarga] INICIO | FECHA_INICIO=2000-01-01 | FECHA_CORTE=2024-12-31
+[2026-11-27 14:27:10 -05] [02_descarga] robots www.worldbank.org: HTTP 200
+[2026-11-27 14:27:10 -05] [02_descarga]    ruta /content/dam/PPI/documents/2024-PPI-Full-DTA.dta: PERMITIDA
+[2026-11-27 14:27:11 -05] [02_descarga] GET https://www.worldbank.org/content/dam/PPI/documents/2024-PPI-Full-DTA.dta | HTTP 200 | application/x-stata-dta; version=14 | 14,540,870 bytes | intento 1
+[2026-11-27 14:27:13 -05] [02_descarga] Guardado datos_crudos/ppi_full_2024.dta | SHA-256 c2d1b49be329a16a2de4451388090a0a38f6a2965ae3645ad462223c7f428a13
+[2026-11-27 14:27:13 -05] [02_descarga] Guardado datos_crudos/datos_crudos_2024200534A_ppi.csv | 11,640 filas x 53 columnas | SHA-256 6626d276e3696ac1b06eed60878c2eb7350181d4cf21e85253a41794249e86a9
+[2026-11-27 14:27:13 -05] [02_descarga] Guardado datos_crudos/ppi_etiquetas.json | 53 etiquetas de variable, 25 conjuntos de valor
+[2026-11-27 14:27:13 -05] [02_descarga] FIN
+[2026-11-27 14:33:51 -05] [03_limpieza] INICIO | FECHA_INICIO=2000-01-01 | FECHA_CORTE=2024-12-31
+[2026-11-27 14:33:51 -05] [03_limpieza] PPI cruda: 11,640 filas x 53 columnas
+[2026-11-27 14:33:51 -05] [03_limpieza] API: 25 años x 6 indicadores; faltantes por indicador: {'crec_pbi': 0, 'inflacion': 0, 'tipo_cambio': 0, 'fbkf_pbi': 0, 'pbi_usd': 0, 'ipc_usa': 0}
+[2026-11-27 14:33:51 -05] [03_limpieza] R1 Perú: 260 filas, 184 proyectos
+[2026-11-27 14:33:51 -05] [03_limpieza] R2 APP (PPP Project): 180 filas, 155 proyectos (excluidos 29 'Other PPI')
+[2026-11-27 14:33:51 -05] [03_limpieza] R3 FCY 2000-2024: 168 filas, 147 proyectos
+[2026-11-27 14:33:51 -05] [03_limpieza] R5 proyectos sin fila IY == FCY: 3 [6022, 8461, 8462]
+[2026-11-27 14:33:52 -05] [03_limpieza] R7 unión por año: 147 proyectos; sin dato macro: 0
+[2026-11-27 14:33:52 -05] [03_limpieza] R8 atípicos marcados: 2 (límites ln: 1.77; 8.27)
+[2026-11-27 14:33:52 -05] [03_limpieza] Faltantes por variable (no se imputan): {'plazo_anios': 43, 'num_ofertas': 100, 'pct_privado': 3, 'monto_cierre_usd_mm': 5, 'monto_cierre_usd2024_mm': 5, 'monto_total_usd_mm': 2, 'monto_total_usd2024_mm': 2, 'ln_monto_real': 5, 'monto_pct_pbi': 5}
+[2026-11-27 14:33:52 -05] [03_limpieza] Base B: 25 años; APP totales = 147 (debe igualar la base A: 147)
+[2026-11-27 14:33:52 -05] [03_limpieza] Base A: 147 filas x 31 columnas | sustantivas clave: ['monto_cierre_usd2024_mm', 'plazo_anios', 'sector', 'subtipo_ppi', 'crec_pbi', 'inflacion']
+[2026-11-27 14:33:52 -05] [03_limpieza] diccionario_variables.md escrito
+[2026-11-27 14:33:52 -05] [03_limpieza] SHA-256 datos_procesados_2024200534A.csv: 7277fea4e964b4bdec356fbd314421709e546f721c5ee59d4b0be27c314cbde7
+[2026-11-27 14:33:52 -05] [03_limpieza] SHA-256 datos_procesados_2024200534A_anual.csv: 9f3844c0282f7dfe3f8e9820fbfd778be0972f793c744a8a9b763b0daf442db4
+[2026-11-27 14:33:52 -05] [03_limpieza] FIN
+[2026-11-27 14:40:13 -05] [04_analisis] INICIO | FECHA_INICIO=2000-01-01 | FECHA_CORTE=2024-12-31
+[2026-11-27 14:40:13 -05] [04_analisis] Base A: 147 APP; con monto: 142; con monto y plazo: 103
+[2026-11-27 14:40:14 -05] [04_analisis] Tabla 2 (sector):
+                   APP  Monto_total  Monto_mediano  Plazo_medio  Con_plazo  Participación_monto_%
+sector_g                                                                                         
+Energía             94     20900.35         121.74        24.81         57                  45.42
+Otros (agua, TIC)   13      2326.71         136.74        24.20         10                   5.06
+Transporte          40     22786.86         330.66        27.08         37                  49.52
+[2026-11-27 14:40:14 -05] [04_analisis] Tabla 3 (subtipo):
+                           APP  Monto_total  Monto_mediano  Plazo_medio  Con_plazo  Participación_monto_%
+subtipo_g                                                                                                
+BOO                         37      8760.14          95.74        21.05         20                  19.04
+BOT                         54     21840.24         151.66        25.80         41                  47.46
+Otro / no disponible        27      6283.38         171.51        28.27         15                  13.66
+Rehabilitación (BROT/ROT)   29      9130.15         291.49        26.96         28                  19.84
+[2026-11-27 14:40:14 -05] [04_analisis] Tabla 4 (periodo):
+           APP  Monto_total  Monto_mediano  Plazo_medio  Con_plazo  Participación_monto_%
+periodo                                                                                  
+2000-2007   21      6374.63         278.22        26.47         19                  13.85
+2008-2015   77     30096.04         182.70        24.93         55                  65.41
+2016-2024   49      9543.25         133.30        26.13         30                  20.74
+[2026-11-27 14:40:14 -05] [04_analisis] Tabla 5 (pruebas):
+                      Agrupación  H de Kruskal-Wallis  p-valor Grupos
+                        sector_g               15.867   0.0004      3
+                       subtipo_g                6.072   0.1082      4
+                         periodo                2.404   0.3005      3
+Spearman ln(monto)-plazo (n=103)                0.256   0.0092    rho
+[2026-11-27 14:40:16 -05] [04_analisis] Figuras 1-3 guardadas en salidas/
+[2026-11-27 14:40:16 -05] [04_analisis] M1: n=103, k=9, R2=0.180, R2 ajustado=0.111
+[2026-11-27 14:40:22 -05] [04_analisis] M1: verificación con statsmodels OLS HC3 -> diferencia máxima 1.87e-14
+[2026-11-27 14:40:22 -05] [04_analisis] M2: n=103, k=10, R2=0.184, R2 ajustado=0.105
+[2026-11-27 14:40:22 -05] [04_analisis] M2: verificación con statsmodels OLS HC3 -> diferencia máxima 6.14e-13
+[2026-11-27 14:40:22 -05] [04_analisis] VIF de M2 (>10 indica colinealidad severa):
+plazo_anios                             1.26
+crec_pbi                                1.27
+inflacion                               2.20
+fbkf_pbi                                1.58
+sector_g: Energía                       3.03
+sector_g: Otros (agua, TIC)             1.55
+subtipo_g: BOO                          1.65
+subtipo_g: Otro / no disponible         2.37
+subtipo_g: Rehabilitación (BROT/ROT)    2.40
+[2026-11-27 14:40:22 -05] [04_analisis] M3: n=142, k=10, R2=0.151, R2 ajustado=0.093
+[2026-11-27 14:40:22 -05] [04_analisis] M3: verificación con statsmodels OLS HC3 -> diferencia máxima 1.47e-12
+[2026-11-27 14:40:22 -05] [04_analisis] R1 sin generación eléctrica: n=74, k=10, R2=0.195, R2 ajustado=0.082
+[2026-11-27 14:40:22 -05] [04_analisis] R1 sin generación eléctrica: verificación con statsmodels OLS HC3 -> diferencia máxima 5.52e-13
+[2026-11-27 14:40:22 -05] [04_analisis] R2 sin atípicos: n=102, k=10, R2=0.152, R2 ajustado=0.069
+[2026-11-27 14:40:22 -05] [04_analisis] R2 sin atípicos: verificación con statsmodels OLS HC3 -> diferencia máxima 5.00e-13
+[2026-11-27 14:40:22 -05] [04_analisis] R3 monto total (todos los tramos): n=104, k=10, R2=0.184, R2 ajustado=0.106
+[2026-11-27 14:40:22 -05] [04_analisis] R3 monto total (todos los tramos): verificación con statsmodels OLS HC3 -> diferencia máxima 5.25e-13
+[2026-11-27 14:40:22 -05] [04_analisis] Tabla 6: variable dependiente ln(monto al cierre, USD 2024); EE robustos HC3 entre paréntesis; *** p<0.01, ** p<0.05, * p<0.10. Asociaciones condicionales, no causales.
+                                                    M1                M2                M3 R1 sin generación eléctrica   R2 sin atípicos R3 monto total (todos los tramos)
+Constante                             4.558*** (0.756)  3.563*** (1.170)  5.215*** (1.111)            3.785*** (1.359)  3.682*** (1.193)                  3.754*** (1.129)
+plazo_anios                             0.051* (0.028)   0.054** (0.027)                               0.070** (0.035)    0.044* (0.026)                   0.057** (0.028)
+sector_g: Energía                      -0.900* (0.470)    -0.744 (0.476)  -0.896** (0.389)              -0.912 (0.549)    -0.500 (0.409)                    -0.733 (0.482)
+sector_g: Otros (agua, TIC)            -0.802* (0.466)    -0.725 (0.475)  -1.323** (0.540)              -0.721 (0.495)    -0.515 (0.437)                    -0.656 (0.478)
+subtipo_g: BOO                           0.200 (0.423)     0.071 (0.374)    -0.172 (0.290)               0.096 (1.526)     0.028 (0.372)                     0.085 (0.386)
+subtipo_g: Otro / no disponible          0.270 (0.462)    -0.026 (0.348)     0.073 (0.319)              -0.065 (0.470)    -0.008 (0.348)                    -0.068 (0.352)
+subtipo_g: Rehabilitación (BROT/ROT)    -0.481 (0.400)    -0.337 (0.419)    -0.255 (0.401)              -0.409 (0.435)    -0.094 (0.345)                    -0.331 (0.422)
+periodo: 2008-2015                       0.185 (0.301)                                                                                                                    
+periodo: 2016-2024                      -0.370 (0.360)                                                                                                                    
+crec_pbi                                                   0.072 (0.051)     0.054 (0.039)               0.044 (0.041)     0.080 (0.057)                     0.067 (0.047)
+inflacion                                                  0.028 (0.104)     0.035 (0.061)               0.000 (0.108)     0.045 (0.106)                     0.022 (0.103)
+fbkf_pbi                                                   0.022 (0.049)     0.014 (0.052)               0.003 (0.059)     0.013 (0.049)                     0.012 (0.049)
+iniciativa_priv                                                             -0.382 (0.331)                                                                                
+n                                                  103               103               142                          74               102                               104
+R2                                               0.180             0.184             0.151                       0.195             0.152                             0.184
+R2 ajustado                                      0.111             0.105             0.093                       0.082             0.069                             0.106
+[2026-11-27 14:40:22 -05] [04_analisis] FIN
+[2026-11-27 14:45:04 -05] [04_analisis] INICIO | FECHA_INICIO=2000-01-01 | FECHA_CORTE=2024-12-31
+[2026-11-27 14:45:04 -05] [04_analisis] Base A: 147 APP; con monto: 142; con monto y plazo: 103
+[2026-11-27 14:45:04 -05] [04_analisis] Tabla 2 (sector):
+                   APP  Monto_total  Monto_mediano  Plazo_medio  Con_plazo  Participación_monto_%
+sector_g                                                                                         
+Energía             94     20900.35         121.74        24.81         57                  45.42
+Otros (agua, TIC)   13      2326.71         136.74        24.20         10                   5.06
+Transporte          40     22786.86         330.66        27.08         37                  49.52
+[2026-11-27 14:45:04 -05] [04_analisis] Tabla 3 (subtipo):
+                           APP  Monto_total  Monto_mediano  Plazo_medio  Con_plazo  Participación_monto_%
+subtipo_g                                                                                                
+BOO                         37      8760.14          95.74        21.05         20                  19.04
+BOT                         54     21840.24         151.66        25.80         41                  47.46
+Otro / no disponible        27      6283.38         171.51        28.27         15                  13.66
+Rehabilitación (BROT/ROT)   29      9130.15         291.49        26.96         28                  19.84
+[2026-11-27 14:45:04 -05] [04_analisis] Tabla 4 (periodo):
+           APP  Monto_total  Monto_mediano  Plazo_medio  Con_plazo  Participación_monto_%
+periodo                                                                                  
+2000-2007   21      6374.63         278.22        26.47         19                  13.85
+2008-2015   77     30096.04         182.70        24.93         55                  65.41
+2016-2024   49      9543.25         133.30        26.13         30                  20.74
+[2026-11-27 14:45:04 -05] [04_analisis] Tabla 5 (pruebas):
+                      Agrupación  H de Kruskal-Wallis  p-valor Grupos
+                        sector_g               15.867   0.0004      3
+                       subtipo_g                6.072   0.1082      4
+                         periodo                2.404   0.3005      3
+Spearman ln(monto)-plazo (n=103)                0.256   0.0092    rho
+[2026-11-27 14:45:06 -05] [04_analisis] Figuras 1-3 guardadas en salidas/
+[2026-11-27 14:45:06 -05] [04_analisis] M1: n=103, k=9, R2=0.180, R2 ajustado=0.111
+[2026-11-27 14:45:06 -05] [04_analisis] M1: verificación con statsmodels OLS HC3 -> diferencia máxima 1.87e-14
+[2026-11-27 14:45:06 -05] [04_analisis] M2: n=103, k=10, R2=0.184, R2 ajustado=0.105
+[2026-11-27 14:45:06 -05] [04_analisis] M2: verificación con statsmodels OLS HC3 -> diferencia máxima 6.14e-13
+[2026-11-27 14:45:06 -05] [04_analisis] R4: M2 con errores agrupados por año (G=24 años)
+[2026-11-27 14:45:06 -05] [04_analisis] R4: verificación con statsmodels cluster -> diferencia máxima EE 1.53e-13
+[2026-11-27 14:45:06 -05] [04_analisis] VIF de M2 (>10 indica colinealidad severa):
+plazo_anios                             1.26
+crec_pbi                                1.27
+inflacion                               2.20
+fbkf_pbi                                1.58
+sector_g: Energía                       3.03
+sector_g: Otros (agua, TIC)             1.55
+subtipo_g: BOO                          1.65
+subtipo_g: Otro / no disponible         2.37
+subtipo_g: Rehabilitación (BROT/ROT)    2.40
+[2026-11-27 14:45:06 -05] [04_analisis] M3: n=142, k=10, R2=0.151, R2 ajustado=0.093
+[2026-11-27 14:45:06 -05] [04_analisis] M3: verificación con statsmodels OLS HC3 -> diferencia máxima 1.47e-12
+[2026-11-27 14:45:06 -05] [04_analisis] R1 sin generación eléctrica: n=74, k=10, R2=0.195, R2 ajustado=0.082
+[2026-11-27 14:45:06 -05] [04_analisis] R1 sin generación eléctrica: verificación con statsmodels OLS HC3 -> diferencia máxima 5.52e-13
+[2026-11-27 14:45:06 -05] [04_analisis] R2 sin atípicos: n=102, k=10, R2=0.152, R2 ajustado=0.069
+[2026-11-27 14:45:06 -05] [04_analisis] R2 sin atípicos: verificación con statsmodels OLS HC3 -> diferencia máxima 5.00e-13
+[2026-11-27 14:45:06 -05] [04_analisis] R3 monto total (todos los tramos): n=104, k=10, R2=0.184, R2 ajustado=0.106
+[2026-11-27 14:45:06 -05] [04_analisis] R3 monto total (todos los tramos): verificación con statsmodels OLS HC3 -> diferencia máxima 5.25e-13
+[2026-11-27 14:45:06 -05] [04_analisis] Tabla 6: variable dependiente ln(monto al cierre, USD 2024); EE robustos HC3 entre paréntesis; *** p<0.01, ** p<0.05, * p<0.10. Asociaciones condicionales, no causales.
+                                                    M1                M2 R4 M2 EE agrupados por año                M3 R1 sin generación eléctrica   R2 sin atípicos R3 monto total (todos los tramos)
+Constante                             4.558*** (0.756)  3.563*** (1.170)           3.563*** (1.244)  5.215*** (1.111)            3.785*** (1.359)  3.682*** (1.193)                  3.754*** (1.129)
+plazo_anios                             0.051* (0.028)   0.054** (0.027)              0.054 (0.032)                               0.070** (0.035)    0.044* (0.026)                   0.057** (0.028)
+sector_g: Energía                      -0.900* (0.470)    -0.744 (0.476)             -0.744 (0.494)  -0.896** (0.389)              -0.912 (0.549)    -0.500 (0.409)                    -0.733 (0.482)
+sector_g: Otros (agua, TIC)            -0.802* (0.466)    -0.725 (0.475)             -0.725 (0.445)  -1.323** (0.540)              -0.721 (0.495)    -0.515 (0.437)                    -0.656 (0.478)
+subtipo_g: BOO                           0.200 (0.423)     0.071 (0.374)              0.071 (0.365)    -0.172 (0.290)               0.096 (1.526)     0.028 (0.372)                     0.085 (0.386)
+subtipo_g: Otro / no disponible          0.270 (0.462)    -0.026 (0.348)             -0.026 (0.225)     0.073 (0.319)              -0.065 (0.470)    -0.008 (0.348)                    -0.068 (0.352)
+subtipo_g: Rehabilitación (BROT/ROT)    -0.481 (0.400)    -0.337 (0.419)             -0.337 (0.339)    -0.255 (0.401)              -0.409 (0.435)    -0.094 (0.345)                    -0.331 (0.422)
+periodo: 2008-2015                       0.185 (0.301)                                                                                                                                               
+periodo: 2016-2024                      -0.370 (0.360)                                                                                                                                               
+crec_pbi                                                   0.072 (0.051)             0.072* (0.037)     0.054 (0.039)               0.044 (0.041)     0.080 (0.057)                     0.067 (0.047)
+inflacion                                                  0.028 (0.104)              0.028 (0.057)     0.035 (0.061)               0.000 (0.108)     0.045 (0.106)                     0.022 (0.103)
+fbkf_pbi                                                   0.022 (0.049)              0.022 (0.041)     0.014 (0.052)               0.003 (0.059)     0.013 (0.049)                     0.012 (0.049)
+iniciativa_priv                                                                                        -0.382 (0.331)                                                                                
+n                                                  103               103                        103               142                          74               102                               104
+R2                                               0.180             0.184                      0.184             0.151                       0.195             0.152                             0.184
+R2 ajustado                                      0.111             0.105                      0.105             0.093                       0.082             0.069                             0.106
+[2026-11-27 14:45:06 -05] [04_analisis] FIN
+[2026-11-27 14:56:17 -05] [03_limpieza] INICIO | FECHA_INICIO=2000-01-01 | FECHA_CORTE=2024-12-31
+[2026-11-27 14:56:17 -05] [03_limpieza] PPI cruda: 11,640 filas x 53 columnas
+[2026-11-27 14:56:17 -05] [03_limpieza] API: 25 años x 6 indicadores; faltantes por indicador: {'crec_pbi': 0, 'inflacion': 0, 'tipo_cambio': 0, 'fbkf_pbi': 0, 'pbi_usd': 0, 'ipc_usa': 0}
+[2026-11-27 14:56:17 -05] [03_limpieza] R1 Perú: 260 filas, 184 proyectos
+[2026-11-27 14:56:17 -05] [03_limpieza] R2 APP (PPP Project): 180 filas, 155 proyectos (excluidos 29 'Other PPI')
+[2026-11-27 14:56:17 -05] [03_limpieza] R3 FCY 2000-2024: 168 filas, 147 proyectos
+[2026-11-27 14:56:17 -05] [03_limpieza] R5 proyectos sin fila IY == FCY: 3 [6022, 8461, 8462]
+[2026-11-27 14:56:17 -05] [03_limpieza] R7 unión por año: 147 proyectos; sin dato macro: 0
+[2026-11-27 14:56:17 -05] [03_limpieza] R8 atípicos marcados: 2 (límites ln: 1.77; 8.27)
+[2026-11-27 14:56:17 -05] [03_limpieza] Faltantes por variable (no se imputan): {'plazo_anios': 43, 'num_ofertas': 100, 'pct_privado': 3, 'monto_cierre_usd_mm': 5, 'monto_cierre_usd2024_mm': 5, 'monto_total_usd_mm': 2, 'monto_total_usd2024_mm': 2, 'ln_monto_real': 5, 'monto_pct_pbi': 5}
+[2026-11-27 14:56:17 -05] [03_limpieza] Base B: 25 años; APP totales = 147 (debe igualar la base A: 147)
+[2026-11-27 14:56:17 -05] [03_limpieza] Base A: 147 filas x 31 columnas | sustantivas clave: ['monto_cierre_usd2024_mm', 'plazo_anios', 'sector', 'subtipo_ppi', 'crec_pbi', 'inflacion']
+[2026-11-27 14:56:17 -05] [03_limpieza] diccionario_variables.md escrito
+[2026-11-27 14:56:17 -05] [03_limpieza] SHA-256 datos_procesados_2024200534A.csv: 7277fea4e964b4bdec356fbd314421709e546f721c5ee59d4b0be27c314cbde7
+[2026-11-27 14:56:17 -05] [03_limpieza] SHA-256 datos_procesados_2024200534A_anual.csv: 9f3844c0282f7dfe3f8e9820fbfd778be0972f793c744a8a9b763b0daf442db4
+[2026-11-27 14:56:17 -05] [03_limpieza] FIN
+[2026-11-27 15:05:22 -05] [04_analisis] INICIO | FECHA_INICIO=2000-01-01 | FECHA_CORTE=2024-12-31
+[2026-11-27 15:05:22 -05] [04_analisis] Base A: 147 APP; con monto: 142; con monto y plazo: 103
+[2026-11-27 15:05:22 -05] [04_analisis] Tabla 2 (sector):
+                   APP  Monto_total  Monto_mediano  Plazo_medio  Con_plazo  Participación_monto_%
+sector_g                                                                                         
+Energía             94     20900.35         121.74        24.81         57                  45.42
+Otros (agua, TIC)   13      2326.71         136.74        24.20         10                   5.06
+Transporte          40     22786.86         330.66        27.08         37                  49.52
+[2026-11-27 15:05:22 -05] [04_analisis] Tabla 3 (subtipo):
+                           APP  Monto_total  Monto_mediano  Plazo_medio  Con_plazo  Participación_monto_%
+subtipo_g                                                                                                
+BOO                         37      8760.14          95.74        21.05         20                  19.04
+BOT                         54     21840.24         151.66        25.80         41                  47.46
+Otro / no disponible        27      6283.38         171.51        28.27         15                  13.66
+Rehabilitación (BROT/ROT)   29      9130.15         291.49        26.96         28                  19.84
+[2026-11-27 15:05:22 -05] [04_analisis] Tabla 4 (periodo):
+           APP  Monto_total  Monto_mediano  Plazo_medio  Con_plazo  Participación_monto_%
+periodo                                                                                  
+2000-2007   21      6374.63         278.22        26.47         19                  13.85
+2008-2015   77     30096.04         182.70        24.93         55                  65.41
+2016-2024   49      9543.25         133.30        26.13         30                  20.74
+[2026-11-27 15:05:22 -05] [04_analisis] Tabla 5 (pruebas):
+                      Agrupación  H de Kruskal-Wallis  p-valor Grupos
+                        sector_g               15.867   0.0004      3
+                       subtipo_g                6.072   0.1082      4
+                         periodo                2.404   0.3005      3
+Spearman ln(monto)-plazo (n=103)                0.256   0.0092    rho
+[2026-11-27 15:05:24 -05] [04_analisis] Figuras 1-3 guardadas en salidas/
+[2026-11-27 15:05:24 -05] [04_analisis] M1: n=103, k=9, R2=0.180, R2 ajustado=0.111
+[2026-11-27 15:05:24 -05] [04_analisis] M1: verificación con statsmodels OLS HC3 -> diferencia máxima 1.87e-14
+[2026-11-27 15:05:24 -05] [04_analisis] M2: n=103, k=10, R2=0.184, R2 ajustado=0.105
+[2026-11-27 15:05:24 -05] [04_analisis] M2: verificación con statsmodels OLS HC3 -> diferencia máxima 6.14e-13
+[2026-11-27 15:05:24 -05] [04_analisis] R4: M2 con errores agrupados por año (G=24 años)
+[2026-11-27 15:05:24 -05] [04_analisis] R4: verificación con statsmodels cluster -> diferencia máxima EE 1.53e-13
+[2026-11-27 15:05:24 -05] [04_analisis] VIF de M2 (>10 indica colinealidad severa):
+plazo_anios                             1.26
+crec_pbi                                1.27
+inflacion                               2.20
+fbkf_pbi                                1.58
+sector_g: Energía                       3.03
+sector_g: Otros (agua, TIC)             1.55
+subtipo_g: BOO                          1.65
+subtipo_g: Otro / no disponible         2.37
+subtipo_g: Rehabilitación (BROT/ROT)    2.40
+[2026-11-27 15:05:24 -05] [04_analisis] M3: n=142, k=10, R2=0.151, R2 ajustado=0.093
+[2026-11-27 15:05:24 -05] [04_analisis] M3: verificación con statsmodels OLS HC3 -> diferencia máxima 1.47e-12
+[2026-11-27 15:05:24 -05] [04_analisis] R1 sin generación eléctrica: n=74, k=10, R2=0.195, R2 ajustado=0.082
+[2026-11-27 15:05:24 -05] [04_analisis] R1 sin generación eléctrica: verificación con statsmodels OLS HC3 -> diferencia máxima 5.52e-13
+[2026-11-27 15:05:24 -05] [04_analisis] R2 sin atípicos: n=102, k=10, R2=0.152, R2 ajustado=0.069
+[2026-11-27 15:05:24 -05] [04_analisis] R2 sin atípicos: verificación con statsmodels OLS HC3 -> diferencia máxima 5.00e-13
+[2026-11-27 15:05:24 -05] [04_analisis] R3 monto total (todos los tramos): n=104, k=10, R2=0.184, R2 ajustado=0.106
+[2026-11-27 15:05:24 -05] [04_analisis] R3 monto total (todos los tramos): verificación con statsmodels OLS HC3 -> diferencia máxima 5.25e-13
+[2026-11-27 15:05:24 -05] [04_analisis] Tabla 6: variable dependiente ln(monto al cierre, USD 2024); EE robustos HC3 entre paréntesis; *** p<0.01, ** p<0.05, * p<0.10. Asociaciones condicionales, no causales.
+                                                    M1                M2 R4 M2 EE agrupados por año                M3 R1 sin generación eléctrica   R2 sin atípicos R3 monto total (todos los tramos)
+Constante                             4.558*** (0.756)  3.563*** (1.170)           3.563*** (1.244)  5.215*** (1.111)            3.785*** (1.359)  3.682*** (1.193)                  3.754*** (1.129)
+plazo_anios                             0.051* (0.028)   0.054** (0.027)              0.054 (0.032)                               0.070** (0.035)    0.044* (0.026)                   0.057** (0.028)
+sector_g: Energía                      -0.900* (0.470)    -0.744 (0.476)             -0.744 (0.494)  -0.896** (0.389)              -0.912 (0.549)    -0.500 (0.409)                    -0.733 (0.482)
+sector_g: Otros (agua, TIC)            -0.802* (0.466)    -0.725 (0.475)             -0.725 (0.445)  -1.323** (0.540)              -0.721 (0.495)    -0.515 (0.437)                    -0.656 (0.478)
+subtipo_g: BOO                           0.200 (0.423)     0.071 (0.374)              0.071 (0.365)    -0.172 (0.290)               0.096 (1.526)     0.028 (0.372)                     0.085 (0.386)
+subtipo_g: Otro / no disponible          0.270 (0.462)    -0.026 (0.348)             -0.026 (0.225)     0.073 (0.319)              -0.065 (0.470)    -0.008 (0.348)                    -0.068 (0.352)
+subtipo_g: Rehabilitación (BROT/ROT)    -0.481 (0.400)    -0.337 (0.419)             -0.337 (0.339)    -0.255 (0.401)              -0.409 (0.435)    -0.094 (0.345)                    -0.331 (0.422)
+periodo: 2008-2015                       0.185 (0.301)                                                                                                                                               
+periodo: 2016-2024                      -0.370 (0.360)                                                                                                                                               
+crec_pbi                                                   0.072 (0.051)             0.072* (0.037)     0.054 (0.039)               0.044 (0.041)     0.080 (0.057)                     0.067 (0.047)
+inflacion                                                  0.028 (0.104)              0.028 (0.057)     0.035 (0.061)               0.000 (0.108)     0.045 (0.106)                     0.022 (0.103)
+fbkf_pbi                                                   0.022 (0.049)              0.022 (0.041)     0.014 (0.052)               0.003 (0.059)     0.013 (0.049)                     0.012 (0.049)
+iniciativa_priv                                                                                        -0.382 (0.331)                                                                                
+n                                                  103               103                        103               142                          74               102                               104
+R2                                               0.180             0.184                      0.184             0.151                       0.195             0.152                             0.184
+R2 ajustado                                      0.111             0.105                      0.105             0.093                       0.082             0.069                             0.106
+[2026-11-27 15:05:24 -05] [04_analisis] FIN
