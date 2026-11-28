@@ -1,391 +1,369 @@
-% =====================================================================
-% Artículo científico — Finanzas I (055D), UNCP, 2026-II
-% Autor: TORRES CONDOR GERALD LUIS (2024200534A) · Tema 53
-% Compilar en Overleaf: Menú > Compiler: pdfLaTeX; Bibliografía: Biber.
-% Subir al proyecto: main.tex, referencias.bib y la carpeta salidas/ (tablas .tex y figuras .png).
-% Extensión exigida: 25 a 30 páginas. Presupuesto orientativo por sección en cada comentario.
-% =====================================================================
-\documentclass[stu,12pt,a4paper,floatsintext,donotrepeattitle]{apa7}
+% Referencias de fuentes de datos y normativa (verificadas en esta sesión).
+% Faltan las referencias de literatura 2022-2026: mínimo 20 en total.
 
-\usepackage[spanish,es-noquoting]{babel}
-\usepackage[utf8]{inputenc}
-\usepackage{csquotes}
-\usepackage[style=apa,backend=biber]{biblatex}
-\addbibresource{referencias.bib}
-\usepackage{booktabs}
-\usepackage{graphicx}
-\usepackage{url}
+@dataset{bancomundial2024ppi,
+  author       = {{Banco Mundial}},
+  title        = {Private Participation in Infrastructure (PPI) Project Database},
+  year         = {2024},
+  version      = {2024},
+  publisher    = {Banco Mundial},
+  url          = {https://www.worldbank.org/content/dam/PPI/documents/2024-PPI-Full-DTA.dta},
+  urldate      = {2026-11-27},
+  note         = {Archivo Stata. Consultado mediante descarga programática}
+}
 
-\title{Asociaciones público-privadas adjudicadas en el Perú: monto, plazo y sector, 2000--2024}
-\shorttitle{APP en el Perú: monto, plazo y sector}
-\author{Gerald Luis Torres Condor}
-\affiliation{Facultad de Economía, Universidad Nacional del Centro del Perú}
-\course{Finanzas I (055D)}
-\professor{Mg. Ciro Iván Machacuay Meza}
-\duedate{1 de diciembre de 2026}
+@dataset{bancomundial2026wdi,
+  author       = {{Banco Mundial}},
+  title        = {World Development Indicators},
+  year         = {2026},
+  publisher    = {Banco Mundial},
+  url          = {https://api.worldbank.org/v2/},
+  urldate      = {2026-11-27},
+  note         = {Consultado mediante API REST}
+}
 
-% ---------------------------------------------------------------------
-% RESUMEN (máx. 250 palabras). ESCRIBIR AL FINAL, cuando el resto esté cerrado.
-% Estructura: objetivo, datos y método, resultado principal, conclusión.
-% ---------------------------------------------------------------------
-\abstract{[REDACTAR AL FINAL. Debe mencionar: 147 APP con cierre financiero 2000--2024 (PPI, Banco Mundial);
-extracción automatizada mediante API y descarga programática; MCO con errores robustos;
-asociación positiva moderada entre plazo y monto; diferencias sectoriales descriptivas;
-ausencia de asociación con el periodo y el ciclo macroeconómico; carácter no causal.]}
-\keywords{asociaciones público-privadas, inversión en infraestructura, contratos de concesión, Perú, PPI}
+@report{proinversion2025,
+  author       = {{Agencia de Promoción de la Inversión Privada}},
+  title        = {Portafolio de inversiones: proyectos APP y proyectos en activos},
+  year         = {2025},
+  institution  = {ProInversión},
+  url          = {https://www.investinperu.pe/wp-content/uploads/2025/03/cartera-app-y-pa-esp-2.pdf},
+  urldate      = {2026-11-27}
+}
 
-\begin{document}
-\maketitle
+@legislation{ley32441,
+  author       = {{Congreso de la República del Perú}},
+  title        = {Ley N.\textsuperscript{o} 32441, Ley que regula la promoción de la inversión privada mediante Asociaciones Público Privadas y Proyectos en Activos},
+  year         = {2025},
+  url          = {https://www.congreso.gob.pe/Docs/DGP/DIDP/files/ley_32441.pdf},
+  urldate      = {2026-11-27}
+}
 
-% English version (exigida: título, abstract y keywords en inglés)
-\section*{Public-Private Partnerships Awarded in Peru: Amount, Term, and Sector, 2000--2024}
-\noindent\textbf{Abstract.} [WRITE LAST: English version of the Spanish abstract.]
-
-\noindent\textit{Keywords:} public-private partnerships, infrastructure investment, concession contracts, Peru, PPI
-
-% =====================================================================
-\section{Introducción}
-% ~3 páginas. REDACCIÓN PROPIA. Estructura sugerida (un párrafo cada punto):
-% (1) Brecha de infraestructura del Perú y papel de las APP como mecanismo de financiamiento.
-% (2) Magnitud: ProInversión informa 144 APP adjudicadas entre 2002 y 2025 \parencite{proinversion2025}.
-% (3) Problema: se conoce el volumen agregado, pero poco sobre qué características de los
-%     contratos se asocian con su tamaño.
-% (4) Pregunta de investigación y objetivo general (copiar del proyecto).
-% (5) Aporte: base propia, reproducible, construida con extracción automatizada.
-% (6) Estructura del artículo.
-[REDACTAR]
+@legislation{dl1362,
+  author       = {{Poder Ejecutivo del Perú}},
+  title        = {Decreto Legislativo N.\textsuperscript{o} 1362, que regula la promoción de la inversión privada mediante Asociaciones Público Privadas y Proyectos en Activos},
+  year         = {2018}
+}
 
 % =====================================================================
-\section{Antecedentes}
-% ~6 páginas (unas 1 800 palabras). REDACCIÓN PROPIA. Cada párrafo tiene: IDEA central,
-% citas ya colocadas y CONEXIÓN con tus resultados. Reemplaza cada [REDACTAR ...] por 4-6 oraciones tuyas.
-% Regla de 4 años: los clásicos (Hart, Engel et al., Iossa y Martimort, Guasch et al., Percoco,
-% Quiñones y Aliaga, Bitran et al.) se usan SOLO para fundamentos teóricos; toda la evidencia
-% empírica de esta sección se apoya en trabajos 2022--2025.
+% LITERATURA — verificada el 27-11-2026 (Crossref, editorial o repositorio)
+% =====================================================================
 
-\subsection{Las asociaciones público-privadas y la asignación de riesgos}
-% P1. IDEA: qué es una APP según la norma peruana y en qué se diferencia de la obra pública
-%     (el Estado conserva la titularidad del servicio) y de la privatización (no hay venta del activo).
-%     Modalidades: autofinanciada y cofinanciada; iniciativa estatal y privada.
-%     CONEXIÓN: justifica por qué tu base excluye las privatizaciones (Divestiture) de la PPI.
-[REDACTAR P1] \parencite{ley32441,dl1362}
+% ---------- A. Artículos científicos recientes (2022-2025) ----------
+@article{fleta2023bigger,
+  author  = {Fleta-Asín, Jorge and Muñoz, Fernando},
+  title   = {When bigger is better: Investment volume drivers in infrastructure public-private partnership projects},
+  journal = {Socio-Economic Planning Sciences},
+  year    = {2023},
+  volume  = {86},
+  pages   = {101473},
+  doi     = {10.1016/j.seps.2022.101473}
+}
 
-% P2. IDEA (fundamento clásico): la APP agrupa construcción y operación en un solo contratista,
-%     lo que le da incentivos a invertir en calidad que reduce costos futuros; el contrato es
-%     incompleto y por eso importa quién asume cada riesgo.
-[REDACTAR P2] \parencite{hart2003incomplete,iossa2015simple}
+@article{fleta2023corruption,
+  author  = {Fleta-Asín, Jorge and Muñoz, Fernando},
+  title   = {{``Sand''} or {``grease''} effect? {The} impact of corruption on the investment volume of public-private partnerships},
+  journal = {International Journal of Emerging Markets},
+  year    = {2023},
+  volume  = {18},
+  number  = {5},
+  pages   = {1168--1186},
+  doi     = {10.1108/IJOEM-05-2020-0514}
+}
 
-% P3. IDEA (evidencia reciente): la asignación adecuada de riesgos es el tema dominante de la
-%     literatura y un factor crítico de éxito; la investigación se ha desplazado del análisis
-%     general de riesgos al análisis de riesgos individuales, sobre todo en países en desarrollo.
-%     CONEXIÓN: las modalidades BOT, BOO y de rehabilitación (tu variable subtipo) distribuyen
-%     los riesgos de forma distinta entre el Estado y el privado.
-[REDACTAR P3] \parencite{rasheed2022risk,mazher2025risk}
+@article{fleta2024duration,
+  author  = {Fleta-Asín, Jorge and Muñoz, Fernando and Sáenz-Royo, Carlos},
+  title   = {Unravelling the influence of formal and informal institutions on the duration of public concessions},
+  journal = {Socio-Economic Planning Sciences},
+  year    = {2024},
+  volume  = {95},
+  pages   = {101966},
+  doi     = {10.1016/j.seps.2024.101966}
+}
 
-\subsection{El plazo contractual como periodo de recuperación de la inversión}
-% P4. IDEA (vínculo con el curso): el privado invierte I al inicio y la recupera con flujos
-%     netos F durante el plazo T. Si exige una rentabilidad r, el contrato es viable cuando
-%     I <= F [1 - (1 + r)^{-T}] / r (valor presente de una anualidad). Con F y r dados, una
-%     inversión mayor requiere un plazo mayor. Esta es la EXPECTATIVA TEÓRICA de tu estudio.
-%     Puedes escribir la ecuación así:
-%     \begin{equation} I \le F \, \frac{1-(1+r)^{-T}}{r} \end{equation}
-[REDACTAR P4]
+@article{cuadrado2022corruption,
+  author  = {Cuadrado-Ballesteros, Beatriz and Peña-Miguel, Noemí},
+  title   = {Analysing the link between corruption and {PPPs} in infrastructure projects: An empirical assessment in developing countries},
+  journal = {Journal of Economic Policy Reform},
+  year    = {2022},
+  volume  = {25},
+  number  = {2},
+  pages   = {136--155},
+  doi     = {10.1080/17487870.2021.1973899}
+}
 
-% P5. IDEA (fundamento clásico): en las licitaciones de menor valor presente de los ingresos,
-%     el plazo de la concesión se ajusta hasta que el concesionario recupera su inversión; el
-%     plazo deja de ser fijo y pasa a depender del proyecto.
-%     CONEXIÓN: explica por qué plazo y monto se determinan conjuntamente (simultaneidad), que
-%     es el argumento central para NO interpretar tu coeficiente como causal.
-[REDACTAR P5] \parencite{engel2001lpvr}
+@article{palcic2022tendering,
+  author  = {Palcic, Dónal and Reeves, Eoin and Flannery, Darragh and Geddes, R. Richard},
+  title   = {Public-private partnership tendering periods: An international comparative analysis},
+  journal = {Journal of Economic Policy Reform},
+  year    = {2022},
+  volume  = {25},
+  number  = {2},
+  pages   = {156--172},
+  doi     = {10.1080/17487870.2019.1657016}
+}
 
-% P6. IDEA (evidencia reciente): el plazo debe compensar al concesionario con un retorno
-%     adecuado sobre la inversión y el riesgo; en la práctica suele fijarse según el máximo legal,
-%     aunque existen modelos de optimización; también depende de factores externos y del entorno
-%     institucional del país.
-%     CONEXIÓN: tu coeficiente del plazo (0,044 a 0,070) es coherente con esta lógica.
-[REDACTAR P6] \parencite{castelblanco2023healthcare,castelblanco2025system,mangano2025transport,fleta2024duration}
+@article{castelblanco2023healthcare,
+  author  = {Castelblanco, Gabriel and Safari, Pourya and De Marco, Alberto},
+  title   = {Driving factors of concession period in healthcare public private partnerships},
+  journal = {Buildings},
+  year    = {2023},
+  volume  = {13},
+  number  = {10},
+  pages   = {2452},
+  doi     = {10.3390/buildings13102452}
+}
 
-\subsection{Evidencia empírica sobre el monto de inversión en las APP}
-% P7. IDEA (antecedente más cercano): con datos de la PPI a nivel de proyecto, los proyectos
-%     en los que el privado asume más riesgos, adjudicados por métodos competitivos y con apoyo
-%     gubernamental indirecto tienen mayor volumen de inversión; un entorno económico favorable y
-%     buenas instituciones también se asocian con proyectos más grandes.
-%     CONEXIÓN: usa la misma fuente y la misma unidad que tu estudio; contrasta con tu resultado
-%     de que el subtipo contractual NO es significativo en el Perú.
-[REDACTAR P7] \parencite{fleta2023bigger}
+@article{castelblanco2025system,
+  author  = {Castelblanco, Gabriel and De Marco, Alberto and Casady, Carter B.},
+  title   = {A system dynamics approach to concession period optimization in public-private partnerships ({PPPs})},
+  journal = {Public Works Management \& Policy},
+  year    = {2025},
+  volume  = {30},
+  number  = {3},
+  pages   = {292--325},
+  doi     = {10.1177/1087724X251314427}
+}
 
-% P8. IDEA: la corrupción se relaciona con el monto de inversión en APP de forma no lineal, y
-%     en países en desarrollo se asocia positivamente con el número de APP y con los
-%     compromisos de inversión.
-%     CONEXIÓN: es una variable que tu modelo no incluye (posible variable omitida); va también a
-%     las limitaciones.
-[REDACTAR P8] \parencite{fleta2023corruption,cuadrado2022corruption}
+@article{rasheed2022risk,
+  author  = {Rasheed, Nasir and Shahzad, Wajiha and Khalfan, Malik and Rotimi, James Olabode Bamidele},
+  title   = {Risk identification, assessment, and allocation in {PPP} projects: A systematic review},
+  journal = {Buildings},
+  year    = {2022},
+  volume  = {12},
+  number  = {8},
+  pages   = {1109},
+  doi     = {10.3390/buildings12081109}
+}
 
-% P9. IDEA: el tamaño del proyecto se asocia con otras características temporales del contrato
-%     (periodos de licitación más largos en proyectos más grandes) y existen diferencias marcadas
-%     entre sectores.
-%     CONEXIÓN: respalda que analices el sector y que transporte tenga proyectos más grandes.
-[REDACTAR P9] \parencite{palcic2022tendering}
+@article{mazher2025risk,
+  author  = {Mazher, Khwaja Mateen},
+  title   = {Review of studies on risk allocation and sharing in public-private partnership projects for infrastructure delivery},
+  journal = {Frontiers in Built Environment},
+  year    = {2025},
+  volume  = {11},
+  pages   = {1505891},
+  doi     = {10.3389/fbuil.2025.1505891}
+}
 
-% P10. IDEA (nivel país, documentos de trabajo): en América Latina, la voluntad política y la
-%      capacidad institucional predicen la inversión en APP; en otras regiones, la calidad
-%      institucional, el costo del crédito, el tamaño de la economía y la estabilidad
-%      macroeconómica son determinantes de la participación privada.
-%      CONEXIÓN: motiva tus variables macroeconómicas (vía API) y ayuda a interpretar su
-%      resultado nulo: a nivel de proyecto y dentro de un solo país, el ciclo pesa poco.
-[REDACTAR P10] \parencite{casady2025enabling,chinzara2023africa}
+@article{cisneros2024peru,
+  author  = {Cisneros-Herrera, Diego and Lara-Galera, Antonio and Alcaraz Carrillo de Albornoz, Vicente and Muñoz-Medina, Belén},
+  title   = {Driving {Peru}'s road infrastructure: An analysis of public-private partnerships, challenges, and critical success factors},
+  journal = {Buildings},
+  year    = {2024},
+  volume  = {14},
+  number  = {1},
+  pages   = {230},
+  doi     = {10.3390/buildings14010230}
+}
 
-\subsection{Las APP en el Perú}
-% P11. IDEA: magnitud de la cartera peruana (cifras de ProInversión) y papel de ProInversión y
-%      del MEF en la promoción y el registro de contratos.
-[REDACTAR P11] \parencite{proinversion2025}
+@article{ruiz2025tollroads,
+  author  = {Ruiz Díaz, Gonzalo},
+  title   = {Incentive regulation and the productive efficiency of public-private partnership toll-roads},
+  journal = {Economics of Transportation},
+  year    = {2025},
+  volume  = {44},
+  pages   = {100437},
+  doi     = {10.1016/j.ecotra.2025.100437}
+}
 
-% P12. IDEA (evidencia peruana reciente): en las concesiones viales, la gobernanza débil, la
-%      gestión predial, la mala asignación de riesgos y las evaluaciones costo-beneficio poco
-%      realistas coinciden con los proyectos peor calificados; en las carreteras de peaje, los
-%      contratos de peaje puro fueron más eficientes que los híbridos con pago por disponibilidad.
-%      CONEXIÓN: la modalidad contractual importa en el Perú para el desempeño, aunque en tu base
-%      no se asocie con el monto.
-[REDACTAR P12] \parencite{cisneros2024peru,ruiz2025tollroads}
+@article{huari2024corrupcion,
+  author  = {Huari Sulluchuco, Carlos W. and Florindez Chamana, Jorge Edgar},
+  title   = {El incremento del costo de inversión de los proyectos ejecutados mediante asociaciones público-privadas ({APP}) y la corrupción en el {Perú}},
+  journal = {Ciencia Latina Revista Científica Multidisciplinar},
+  year    = {2024},
+  volume  = {8},
+  number  = {3},
+  pages   = {8538--8550},
+  doi     = {10.37811/cl_rcm.v8i3.12021}
+}
 
-% P13. IDEA: renegociaciones frecuentes y tempranas en las concesiones de la región y del Perú, y
-%      riesgo de sobrecostos; las APP generan pasivos contingentes para el Estado.
-%      CONEXIÓN: justifica medir el monto AL CIERRE y declarar que no es el monto final; respalda
-%      tu variable de proyectos cancelados.
-%      (Guasch et al., Bitran et al. y Quiñones y Aliaga son anteriores a 2022: úsalos poco.)
-[REDACTAR P13] \parencite{herreradappe2022termination,musacchio2023offbooks,huari2024corrupcion,bitran2013blackbox}
+% ---------- Artículo de conferencia ----------
+@article{mangano2025transport,
+  author  = {Mangano, Giulio and Castelblanco, Gabriel and Ottaviani, Filippo Maria and Ferrari, Andrea and De Marco, Alberto},
+  title   = {External business drivers of concession period in transport {PPPs}: An empircal investigation},
+  journal = {Procedia Computer Science},
+  year    = {2025},
+  volume  = {256},
+  pages   = {1599--1606},
+  doi     = {10.1016/j.procs.2025.02.296}
+}
 
-% P14. CIERRE de la sección: el vacío que llena tu estudio. La literatura analiza el volumen de
-%      inversión con paneles de muchos países o casos sectoriales; falta una caracterización
-%      reproducible de la población completa de APP peruanas que relacione monto, plazo y
-%      sector a nivel de proyecto.
-[REDACTAR P14]
+% ---------- B. Fundamentos teóricos y antecedentes clásicos ----------
+@article{engel2001lpvr,
+  author  = {Engel, Eduardo M. R. A. and Fischer, Ronald D. and Galetovic, Alexander},
+  title   = {Least-present-value-of-revenue auctions and highway franchising},
+  journal = {Journal of Political Economy},
+  year    = {2001},
+  volume  = {109},
+  number  = {5},
+  pages   = {993--1020},
+  doi     = {10.1086/322832}
+}
+
+@article{hart2003incomplete,
+  author  = {Hart, Oliver},
+  title   = {Incomplete contracts and public ownership: Remarks, and an application to public-private partnerships},
+  journal = {The Economic Journal},
+  year    = {2003},
+  volume  = {113},
+  number  = {486},
+  pages   = {C69--C76},
+  doi     = {10.1111/1468-0297.00119}
+}
+
+@article{guasch2008renegotiation,
+  author  = {Guasch, J. Luis and Laffont, Jean-Jacques and Straub, Stéphane},
+  title   = {Renegotiation of concession contracts in {Latin America}},
+  journal = {International Journal of Industrial Organization},
+  year    = {2008},
+  volume  = {26},
+  number  = {2},
+  pages   = {421--442},
+  doi     = {10.1016/j.ijindorg.2007.05.003}
+}
+
+@article{iossa2015simple,
+  author  = {Iossa, Elisabetta and Martimort, David},
+  title   = {The simple microeconomics of public-private partnerships},
+  journal = {Journal of Public Economic Theory},
+  year    = {2015},
+  volume  = {17},
+  number  = {1},
+  pages   = {4--48},
+  doi     = {10.1111/jpet.12114}
+}
+
+@article{percoco2014institutions,
+  author  = {Percoco, Marco},
+  title   = {Quality of institutions and private participation in transport infrastructure investment: Evidence from developing countries},
+  journal = {Transportation Research Part A: Policy and Practice},
+  year    = {2014},
+  volume  = {70},
+  pages   = {50--58},
+  doi     = {10.1016/j.tra.2014.10.004}
+}
+
+@article{quinones2019renegociacion,
+  author  = {Quiñones Alayza, María Teresa and Aliaga Aliaga, Jenny},
+  title   = {La renegociación de contratos de concesión en el {Perú}: Aproximación teórica y empírica a sus causas y consecuencias},
+  journal = {IUS ET VERITAS},
+  year    = {2019},
+  number  = {58},
+  url     = {https://revistas.pucp.edu.pe/index.php/iusetveritas/article/view/21271}
+}
+
+% ---------- C. Documentos de trabajo e informes institucionales ----------
+@report{casady2025enabling,
+  author      = {Casady, Carter B. and Suárez-Alemán, Ancor},
+  title       = {Evaluating the impact of public-private partnerships enabling conditions on infrastructure development: Evidence from {Latin America} and the {Caribbean}},
+  type        = {IDB Working Paper},
+  number      = {IDB-WP-1735},
+  institution = {Inter-American Development Bank},
+  year        = {2025},
+  doi         = {10.18235/0013616}
+}
+
+@report{chinzara2023africa,
+  author      = {Chinzara, Zivanemoyo and Dessus, Sebastien and Dreyhaupt, Stephan},
+  title       = {Infrastructure in {Africa}: How institutional reforms can attract more private investment},
+  type        = {Working paper},
+  institution = {International Finance Corporation},
+  year        = {2023},
+  url         = {https://www.ifc.org/content/dam/ifc/doc/2023/working-paper-infrastructure-in-africa.pdf}
+}
+
+@report{herreradappe2022termination,
+  author      = {Herrera Dappe, Matías and Melecký, Martin and Turkgulu, Burak},
+  title       = {Fiscal risks from early termination of public-private partnerships in infrastructure},
+  type        = {Policy Research Working Paper},
+  number      = {9972},
+  institution = {World Bank},
+  year        = {2022},
+  doi         = {10.1596/1813-9450-9972}
+}
+
+@book{musacchio2023offbooks,
+  author    = {Musacchio, Aldo and Herrera Dappe, Matías and Ter-Minassian, Teresa and Foster, Vivien and Turkgulu, Burak},
+  title     = {Off the books: Understanding and mitigating the fiscal risks of infrastructure},
+  publisher = {World Bank},
+  year      = {2023},
+  doi       = {10.1596/978-1-4648-1937-7}
+}
+
+@report{bitran2013blackbox,
+  author      = {Bitran, Eduardo and Nieto-Parra, Sebastián and Robledo, Juan Sebastián},
+  title       = {Opening the black box of contract renegotiations: An analysis of road concessions in {Chile}, {Colombia} and {Peru}},
+  type        = {OECD Development Centre Working Paper},
+  number      = {317},
+  institution = {OECD Publishing},
+  year        = {2013},
+  doi         = {10.1787/5k46n3wwxxq3-en}
+}
 
 % =====================================================================
-\section{Materiales y métodos}
-% ~5 páginas. BORRADOR TÉCNICO: reescribir con palabras propias (Turnitin <= 10 %).
-
-\subsection{Diseño}
-La investigación es cuantitativa, no experimental, de alcance descriptivo y correlacional.
-La unidad de análisis es el proyecto de APP y la población corresponde a todas las APP del
-Perú con cierre financiero entre 2000 y 2024 registradas en la base PPI. No se trabaja con
-una muestra: se analiza la población completa disponible en la fuente.
-
-\subsection{Fuentes de datos y procedimiento de extracción}
-La base se construyó con dos vías automatizadas, ejecutadas en Python desde Google Colab
-el 27 de noviembre de 2026, con parámetros de consulta fijos
-(\texttt{FECHA\_INICIO} = 2000-01-01 y \texttt{FECHA\_CORTE} = 2024-12-31).
-
-\textit{Vía 1, API.} El script \texttt{01\_extraccion\_api.py} consulta la API REST de los
-World Development Indicators \parencite{bancomundial2026wdi} y descarga, para el Perú,
-el crecimiento del PBI real, la inflación, el tipo de cambio oficial, la formación bruta
-de capital fijo y el PBI en dólares corrientes, además del índice de precios al consumidor
-de Estados Unidos, que se emplea como deflactor. Se descartaron los indicadores agregados de
-participación privada (IE.PPI.*), porque se elaboran con la misma base PPI y no aportarían
-información independiente.
-
-\textit{Vía 2, descarga programática.} El script \texttt{02\_scraping\_web.py} descarga el
-archivo Stata de la base Private Participation in Infrastructure \parencite{bancomundial2024ppi}
-desde su URL oficial, comprueba que el contenido sea un archivo Stata válido, lo conserva sin
-cambios y lo convierte a CSV mediante código.
-
-Antes de cada solicitud se consultó el archivo robots.txt del dominio, se declaró un
-User-Agent identificable y se mantuvo una pausa de 1,5 segundos entre solicitudes. Se
-evaluaron además el portal de ProInversión y la API CKAN de Datos Abiertos del Perú: el
-primero respondió con el código HTTP 403 y la segunda con el código 404, por lo que se
-descartaron y se documentaron en el registro de incidencias. Dos descargas independientes
-de la base PPI produjeron el mismo resumen criptográfico SHA-256, lo que respalda la
-reproducibilidad de la extracción.
-
-\subsection{Depuración y construcción de variables}
-El script \texttt{03\_limpieza\_datos.py} aplica reglas explícitas y registra el efecto de
-cada una. De los 184 proyectos del Perú en la PPI, se conservaron los 155 clasificados por el
-Banco Mundial como proyectos APP (\textit{PPP Project}); se excluyeron 29 privatizaciones y
-centrales eléctricas \textit{merchant}, que no implican un contrato de largo plazo con el
-Estado. Al limitar el periodo a 2000--2024 quedaron 147 APP.
-
-La base PPI registra a cada proyecto en tantas filas como años con inversión informada. Para
-medir el monto comprometido en la adjudicación se tomó la inversión del año de cierre
-financiero, y la suma de todos los tramos se conservó como variable alternativa. Los montos se
-expresaron en millones de dólares de 2024 con el índice de precios al consumidor de Estados
-Unidos, aplicado a cada tramo según su año. Las variables macroeconómicas se unieron por el año
-de cierre financiero. No se imputaron datos faltantes y los valores atípicos se identificaron
-con la regla de Tukey sobre el logaritmo del monto, sin eliminarlos. El Anexo~\ref{anexo}
-resume el diccionario de variables.
-
-\subsection{Estrategia de análisis}
-Primero se describen los montos por sector, subtipo contractual y periodo, y se comparan los
-grupos con la prueba de Kruskal-Wallis, que no supone normalidad. La relación entre plazo y
-monto se mide con la correlación de Spearman. Después se estima, por mínimos cuadrados
-ordinarios,
-\begin{equation}
-\ln(M_i) = \beta_0 + \beta_1 \, P_i + \boldsymbol{\gamma}' \mathbf{S}_i
-          + \boldsymbol{\delta}' \mathbf{C}_i + \boldsymbol{\theta}' \mathbf{X}_{t(i)} + \varepsilon_i,
-\end{equation}
-donde $M_i$ es el monto comprometido de la APP $i$ en dólares de 2024, $P_i$ el plazo
-contractual en años, $\mathbf{S}_i$ los indicadores de sector, $\mathbf{C}_i$ los de subtipo
-contractual y $\mathbf{X}_{t(i)}$ las condiciones macroeconómicas del año de cierre $t$.
-Con la forma logarítmica, $100(e^{\beta_1}-1)$ se interpreta como la variación porcentual del
-monto asociada a un año adicional de plazo. Los errores estándar son robustos a
-heterocedasticidad (HC3), adecuados para muestras pequeñas. Como las variables
-macroeconómicas toman un único valor por año, se estimaron también errores agrupados por año
-de cierre. La robustez se evalúa excluyendo la generación eléctrica, excluyendo los atípicos y
-usando el monto total de todos los tramos. Los coeficientes se interpretan como asociaciones
-condicionales y no como efectos causales.
-
+% ACTUALIZACIÓN 28-11-2026 — sustitutos del autor y artículos adicionales (verificados en Crossref)
+% Sustituye a: 18 percoco2014institutions (sin acceso) y 11 ruiz2025tollroads (sin acceso)
 % =====================================================================
-\section{Resultados}
-% ~5 páginas. BORRADOR: cifras tomadas de salidas/ (ejecución del 27-11-2026). Reescribir.
+@report{hammami2006determinants,
+  author      = {Hammami, Mona and Ruhashyankiko, Jean-François and Yehoue, Etienne B.},
+  title       = {Determinants of public-private partnerships in infrastructure},
+  type        = {IMF Working Paper},
+  number      = {WP/06/99},
+  institution = {International Monetary Fund},
+  year        = {2006},
+  url         = {https://www.imf.org/en/publications/wp/issues/2016/12/31/determinants-of-public-private-partnerships-in-infrastructure-19086}
+}
 
-\subsection{Caracterización de las APP}
-Entre 2000 y 2024 cerraron financieramente 147 APP en el Perú, con un monto comprometido de
-46\,014 millones de dólares de 2024 entre las 142 que informan monto. La Tabla~\ref{tab:sector}
-muestra que energía reúne el mayor número de proyectos (94), pero transporte, con 40 proyectos,
-concentra la mayor parte del monto (49,5~\%). El monto mediano de transporte (330,7 millones)
-casi triplica el de energía (121,7 millones). Las diferencias entre sectores son
-estadísticamente significativas (Kruskal-Wallis, $H = 15,87$; $p < 0,001$; Tabla~\ref{tab:pruebas}).
+@article{cervini2025fare,
+  author  = {Cervini-Plá, María and Tomàs, Mariona and Vázquez-Grenno, Javier},
+  title   = {The impact of fare reductions on public transportation use},
+  journal = {Economics of Transportation},
+  year    = {2025},
+  volume  = {44},
+  pages   = {100434},
+  doi     = {10.1016/j.ecotra.2025.100434}
+}
 
-\begin{table}[htbp]
-\caption{APP con cierre financiero 2000--2024, por sector}
-\label{tab:sector}
-\centering
-\input{salidas/tabla2_por_sector.tex}
-\par\smallskip
-{\small\raggedright\textit{Nota.} Montos en millones de USD de 2024. \enquote{Con plazo}: proyectos con plazo informado.
-Elaboración propia con datos de \textcite{bancomundial2024ppi} y \textcite{bancomundial2026wdi}.\par}
-\end{table}
+% ---------- Adicionales en inglés, acceso abierto (para completar 20 en la Carpeta N.º 1) ----------
+@article{li2023risk,
+  author  = {Li, Zilin and Wang, Haotian},
+  title   = {Exploring risk factors affecting sustainable outcomes of global public-private partnership ({PPP}) projects: A stakeholder perspective},
+  journal = {Buildings},
+  year    = {2023},
+  volume  = {13},
+  number  = {9},
+  pages   = {2140},
+  doi     = {10.3390/buildings13092140}
+}
 
-Por subtipo contractual, los contratos BOT agrupan el mayor monto (47,5~\%), mientras que los de
-rehabilitación tienen la mediana más alta (291,5 millones). Sin embargo, las diferencias entre
-subtipos no son significativas ($H = 6,07$; $p = 0,108$; Tabla~\ref{tab:subtipo}).
+@article{rejeb2025landscape,
+  author  = {Rejeb, Abderahman and Rejeb, Karim and Appolloni, Andrea and Zailani, Suhaiza and Iranmanesh, Mohammad},
+  title   = {Navigating the landscape of public-private partnership research: A novel review using latent {Dirichlet} allocation},
+  journal = {International Journal of Public Sector Management},
+  year    = {2025},
+  volume  = {38},
+  number  = {2},
+  pages   = {213--237},
+  doi     = {10.1108/IJPSM-09-2023-0263}
+}
 
-\begin{table}[htbp]
-\caption{APP con cierre financiero 2000--2024, por subtipo contractual}
-\label{tab:subtipo}
-\centering
-\resizebox{\textwidth}{!}{\input{salidas/tabla3_por_subtipo.tex}}
-\par\smallskip
-{\small\raggedright\textit{Nota.} BOT: construir, operar y transferir; BOO: construir, poseer y operar. Elaboración propia.\par}
-\end{table}
+@article{fernandez2025database,
+  author  = {Fernández-Olmos, Marta and Fleta-Asín, Jorge and Gómez-Aguas, Talía and Muñoz, Fernando and Sáenz-Royo, Carlos},
+  title   = {Improved database of public-private partnerships from {World Bank} with imputed economic, institutional and conflict data},
+  journal = {Data in Brief},
+  year    = {2025},
+  volume  = {60},
+  pages   = {111457},
+  doi     = {10.1016/j.dib.2025.111457}
+}
 
-En el tiempo, el periodo 2008--2015 concentra 77 de las 147 APP y el 65,4~\% del monto
-(Figura~\ref{fig:serie}; Tabla~\ref{tab:periodo}). El monto mediano por proyecto desciende de
-278,2 millones (2000--2007) a 133,3 millones (2016--2024), pero la diferencia no es
-significativa ($H = 2,40$; $p = 0,301$). Lo que varió entre periodos fue principalmente el número
-de proyectos, no su tamaño típico.
-
-\begin{table}[htbp]
-\caption{APP con cierre financiero 2000--2024, por periodo}
-\label{tab:periodo}
-\centering
-\input{salidas/tabla4_por_periodo.tex}
-\par\smallskip
-{\small\raggedright\textit{Nota.} Montos en millones de USD de 2024. Elaboración propia.\par}
-\end{table}
-
-\begin{figure}[htbp]
-\caption{Número de APP y monto comprometido por año de cierre financiero, 2000--2024}
-\label{fig:serie}
-\centering
-\includegraphics[width=\textwidth]{salidas/figura1_serie_anual.png}
-\par\smallskip
-{\small\raggedright\textit{Nota.} Elaboración propia con datos de \textcite{bancomundial2024ppi}.\par}
-\end{figure}
-
-\begin{table}[htbp]
-\caption{Pruebas no paramétricas sobre el logaritmo del monto}
-\label{tab:pruebas}
-\centering
-\input{salidas/tabla5_pruebas_no_parametricas.tex}
-\par\smallskip
-{\small\raggedright\textit{Nota.} En la última fila, el estadístico es el coeficiente rho de Spearman. Elaboración propia.\par}
-\end{table}
-
-\subsection{Plazo contractual y monto}
-El plazo y el monto se asocian positivamente (rho de Spearman $= 0,256$; $p = 0,009$;
-$n = 103$; Figura~\ref{fig:plazo}). En la regresión (Tabla~\ref{tab:reg}), el coeficiente del
-plazo se mantiene entre 0,044 y 0,070 en todas las especificaciones. En el modelo M2, cada año
-adicional de plazo se asocia con un monto alrededor de 5,5~\% mayor ($\hat\beta_1 = 0,054$;
-$p < 0,05$), manteniendo constantes el sector, el subtipo y las condiciones macroeconómicas.
-La asociación se conserva al excluir la generación eléctrica ($\hat\beta_1 = 0,070$; $p < 0,05$)
-y al usar el monto total ($\hat\beta_1 = 0,057$; $p < 0,05$), pero su precisión disminuye sin los
-atípicos ($p < 0,10$) y con errores agrupados por año ($p \approx 0,10$). En conjunto, la evidencia
-de una asociación positiva entre plazo y monto es moderada.
-
-\begin{figure}[htbp]
-\caption{Plazo contractual y logaritmo del monto comprometido, por sector}
-\label{fig:plazo}
-\centering
-\includegraphics[width=0.85\textwidth]{salidas/figura3_plazo_vs_monto.png}
-\par\smallskip
-{\small\raggedright\textit{Nota.} Solo proyectos con plazo informado ($n = 103$). Elaboración propia.\par}
-\end{figure}
-
-\subsection{Sector, subtipo y condiciones macroeconómicas}
-Al controlar por las demás variables, la energía presenta montos alrededor de 59~\% menores que
-el transporte en M1 ($p < 0,10$) y en M3 ($p < 0,05$), pero la diferencia deja de ser
-significativa en M2 y en las pruebas de robustez. El subtipo contractual y la iniciativa privada
-no muestran asociación significativa en ningún modelo. Las condiciones macroeconómicas del año
-de cierre tampoco: el crecimiento del PBI solo es significativo, al 10~\%, con errores agrupados
-por año (R4), resultado que no se repite en las demás especificaciones. Los factores de inflación
-de la varianza son menores que 3,1, lo que descarta una colinealidad severa. El poder explicativo
-es modesto ($R^2$ entre 0,15 y 0,20).
-
-\begin{table}[htbp]
-\caption{Asociación entre características de las APP y el logaritmo del monto comprometido}
-\label{tab:reg}
-\centering
-\resizebox{\textwidth}{!}{\input{salidas/tabla6_regresiones.tex}}
-\par\smallskip
-{\small\raggedright\textit{Nota.} Variable dependiente: logaritmo del monto al cierre (millones de USD de 2024).
-Errores estándar HC3 entre paréntesis; en R4, agrupados por año de cierre. Categorías base:
-transporte, BOT y 2000--2007. M1: periodo; M2: condiciones macroeconómicas; M3: sin plazo;
-R1: sin generación eléctrica; R2: sin atípicos; R3: monto total de todos los tramos.
-*** $p < 0,01$; ** $p < 0,05$; * $p < 0,10$. Asociaciones condicionales, no causales.\par}
-\end{table}
-
-% =====================================================================
-\section{Discusión}
-% ~3 páginas. REDACCIÓN PROPIA. Puntos obligatorios:
-% (1) Interpretar el plazo con la lógica de recuperación de la inversión (anualidad / VP):
-%     proyectos con más capital requieren más años para recuperarse.
-% (2) Por qué NO es causal: plazo y monto se fijan conjuntamente en el diseño del contrato
-%     (causalidad inversa / simultaneidad).
-% (3) Contrastar con la literatura de Antecedentes (coincidencias y diferencias).
-% (4) Transporte: menos proyectos pero más grandes; implicancias para el riesgo fiscal.
-% (5) Resultado nulo del ciclo macro: el tamaño depende del proyecto, no de la coyuntura.
-% (6) Limitaciones: fuentes del temario no accesibles por vía automatizada (ProInversión,
-%     robots.txt HTTP 403; API CKAN, HTTP 404; ver incidencias_fuente.md), por lo que se usaron
-%     la API del Banco Mundial y la descarga programática de la PPI;
-%     cobertura sectorial de la PPI (sin salud, educación ni riego) y fin en 2024;
-%     definición PPP del Banco Mundial frente a la definición legal peruana; año de cierre
-%     financiero como aproximación al año de adjudicación; plazo faltante en 43 proyectos;
-%     147 APP frente a los 400 del temario (población completa de la fuente).
-[REDACTAR]
-
-% =====================================================================
-\section{Conclusiones}
-% ~1 página. Una conclusión por dimensión (sectorial, contractual, temporal) + recomendación
-% de investigación futura (p. ej., integrar el Registro Nacional de Contratos del MEF).
-[REDACTAR]
-
-% =====================================================================
-\printbibliography
-
-% =====================================================================
-\appendix
-\section{Datos y código}
-\label{anexo}
-\begin{itemize}
-  \item Repositorio: \url{[COMPLETAR enlace GitHub]}.
-  \item Endpoints: \url{https://api.worldbank.org/v2/country/{pais}/indicator/{codigo}} y
-        \url{https://www.worldbank.org/content/dam/PPI/documents/2024-PPI-Full-DTA.dta}.
-  \item Fecha de corte: 31 de diciembre de 2024. Fecha de extracción: 27 de noviembre de 2026.
-  \item SHA-256 de \texttt{datos\_procesados\_2024200534A.csv}:\\
-        \texttt{\small 7277fea4e964b4bdec356fbd314421709e546f721c5ee59d4b0be27c314cbde7}
-  \item Orden de ejecución: \texttt{01\_extraccion\_api.py}, \texttt{02\_scraping\_web.py},
-        \texttt{03\_limpieza\_datos.py}, \texttt{04\_analisis.py}.
-  \item Diccionario de variables: \texttt{diccionario\_variables.md} [INSERTAR AQUÍ UNA TABLA RESUMIDA].
-\end{itemize}
-
-\end{document}
+@article{casady2024climate,
+  author  = {Casady, Carter B. and Cepparulo, Alessandra and Giuriato, Luisa},
+  title   = {Public-private partnerships for low-carbon, climate-resilient infrastructure: Insights from the literature},
+  journal = {Journal of Cleaner Production},
+  year    = {2024},
+  volume  = {470},
+  pages   = {143338},
+  doi     = {10.1016/j.jclepro.2024.143338}
+}
