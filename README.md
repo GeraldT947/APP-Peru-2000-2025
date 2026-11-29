@@ -8,7 +8,7 @@
 | Tema del temario | N.º 53 (Unidad II) |
 | Periodo | `FECHA_INICIO = 2000-01-01`, `FECHA_CORTE = 2024-12-31` |
 | Fecha de extracción | 2026-11-27 |
-| Repositorio | [COMPLETAR: https://github.com/USUARIO/app-peru-2000-2025] |
+| Repositorio | https://github.com/GeraldT947/APP-Peru-2000-2025 |
 
 ## Pregunta de investigación
 
@@ -75,7 +75,7 @@ constan en `log_ejecucion.txt`. Dos descargas independientes de la PPI (27-11-20
 
 ## Entorno
 
-- Python [COMPLETAR con `python --version`], Google Colab.
+- Python 3.13.18, Google Colab.
 - Librerías y versiones exactas: `requirements.txt`.
 - Sin aleatoriedad: no se usa semilla.
 

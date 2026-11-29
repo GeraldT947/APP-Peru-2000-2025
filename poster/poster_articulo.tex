@@ -1,0 +1,138 @@
+% =====================================================================
+% Póster científico del artículo — Finanzas I (055D), UNCP, 2026-II
+% Autor: Gerald Luis Torres Condor (2024200534A) · Tema 53
+% Formato: A3 vertical. Compilar con pdfLaTeX (dos veces) en el MISMO proyecto
+% de Overleaf del artículo (usa las figuras de \salidas y el logo "logo_uncp.png").
+% Todas las cifras provienen de la ejecución de 04_analisis.py del 27-11-2026.
+% =====================================================================
+\documentclass[11pt]{article}
+\usepackage[a3paper,margin=0mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[scaled=0.95]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[final]{graphicx}
+\usepackage{xcolor,tikz,qrcode,booktabs,array,ragged2e}
+\usepackage[most]{tcolorbox}
+\definecolor{acento}{HTML}{0B6E78}
+\definecolor{oscuro}{HTML}{0A2E36}
+\definecolor{claro}{HTML}{F4F5F7}
+\definecolor{dorado}{HTML}{C9A227}
+\IfFileExists{salidas/tabla2_por_sector.tex}{\newcommand{\salidas}{salidas}}{%
+  \newcommand{\salidas}{overleaf_articulo/salidas}}
+\newcommand{\repositorio}{https://github.com/GeraldT947/APP-Peru-2000-2025}
+\newcommand{\logouncp}{\IfFileExists{logo_uncp.png}{\includegraphics[height=24mm]{logo_uncp.png}}{\fbox{Falta logo\_uncp.png}}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\hyphenpenalty=10000 \exhyphenpenalty=10000
+\tcbset{caja/.style={enhanced, colback=white, colframe=acento, boxrule=0.6mm, arc=2mm,
+  left=3.5mm, right=3.5mm, top=3mm, bottom=2.5mm, fonttitle=\bfseries\large, coltitle=white,
+  colbacktitle=acento, attach boxed title to top left={xshift=4mm, yshift=-3mm},
+  boxed title style={arc=1mm, boxrule=0pt}, before skip=6mm, after skip=0mm,
+  fontupper=\fontsize{12.5}{16}\selectfont\RaggedRight}}
+\newcommand{\cifra}[2]{\begin{minipage}[t]{0.23\linewidth}\centering
+  {\color{acento}\bfseries\fontsize{24}{26}\selectfont #1}\\[1mm]{\fontsize{10.5}{12.5}\selectfont #2}\end{minipage}}
+\begin{document}
+\pagecolor{claro}
+% ---------------- ENCABEZADO
+\begin{tikzpicture}[remember picture, overlay]
+  \fill[oscuro] (current page.north west) rectangle ([yshift=-72mm]current page.north east);
+  \fill[dorado] ([yshift=-72mm]current page.north west) rectangle ([yshift=-74mm]current page.north east);
+  \node[anchor=north east, fill=white, inner sep=2.5mm, rounded corners=1mm]
+    at ([xshift=-14mm,yshift=-10mm]current page.north east) {\logouncp};
+  \node[anchor=north west, text width=225mm, align=left, text=white] at ([xshift=14mm,yshift=-10mm]current page.north west) {%
+    {\color{white!75!acento}\bfseries\small ARTÍCULO CIENTÍFICO DE APLICACIÓN · FINANZAS I (055D) · UNIDAD II · TEMA 53}\\[3mm]
+    {\bfseries\fontsize{27}{32}\selectfont Asociaciones público-privadas adjudicadas en el Perú: monto, plazo y sector, 2000--2024}\\[4mm]
+    {\bfseries\large Gerald Luis Torres Condor}\\[1mm]
+    {\normalsize Escuela Profesional de Economía · Universidad Nacional del Centro del Perú · Huancayo, 2026}};
+\end{tikzpicture}
+\vspace*{80mm}
+
+\begin{minipage}[t]{\paperwidth}\centering
+\begin{minipage}[t]{269mm}
+% ---------------- CIFRAS CLAVE
+\begin{tcolorbox}[enhanced, colback=acento!10, colframe=acento!10, arc=2mm, left=3mm, right=3mm, top=3mm, bottom=3mm, before skip=0mm]
+\cifra{147}{APP con cierre financiero 2000--2024}\hfill
+\cifra{46\,014}{millones de USD de 2024 comprometidos}\hfill
+\cifra{49,5\,\%}{del monto en transporte (40 APP)}\hfill
+\cifra{+5,5\,\%}{de monto por cada año adicional de plazo}
+\end{tcolorbox}
+
+\begin{minipage}[t]{131mm}\vspace{0pt}
+\begin{tcolorbox}[caja, title=Introducción]
+Las APP son el principal mecanismo del Perú para financiar infraestructura con capital privado;
+ProInversión registra 144 APP adjudicadas entre 2002 y 2025. Se conoce su volumen agregado, pero
+no qué características de los contratos se asocian con su tamaño.
+\end{tcolorbox}
+\begin{tcolorbox}[caja, title=Pregunta e hipótesis]
+\textbf{¿Qué características sectoriales, contractuales y temporales se asocian con el monto
+comprometido de las APP peruanas?}\\[1.5mm]
+\textbf{H1} Mayor plazo, mayor monto (recuperación de la inversión:
+$I \le F\,[1-(1+r)^{-T}]/r$).\\
+\textbf{H2} El monto difiere por sector (transporte $>$ energía).\\
+\textbf{H3} El monto difiere por subtipo contractual.\\
+\textbf{H4} El monto se asocia con el periodo y el ciclo macroeconómico.
+\end{tcolorbox}
+\begin{tcolorbox}[caja, title=Datos y método]
+\textbf{API:} World Development Indicators (PBI, inflación, tipo de cambio, FBKF, IPC de EE.\,UU.).\\
+\textbf{Descarga programática:} base PPI del Banco Mundial (.dta; SHA-256 verificado).\\[1mm]
+184 proyectos del Perú $\rightarrow$ 155 APP $\rightarrow$ \textbf{147 APP} (2000--2024). Montos en USD de
+2024, medidos al cierre financiero. Kruskal-Wallis, Spearman y MCO sobre $\ln(\text{monto})$ con
+errores HC3 y agrupados por año. Python en Google Colab; código en GitHub.
+\end{tcolorbox}
+\begin{tcolorbox}[caja, title=Monto por sector]
+\centering\includegraphics[width=\linewidth]{\salidas/figura2_monto_por_sector.png}\\[1mm]
+{\small\RaggedRight Mediana: transporte 330,7 vs. energía 121,7 millones de USD
+(K-W, $p<0{,}001$).}
+\end{tcolorbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{131mm}\vspace{0pt}
+\begin{tcolorbox}[caja, title=Plazo contractual y monto]
+\centering\includegraphics[width=\linewidth]{\salidas/figura3_plazo_vs_monto.png}\\[1mm]
+{\small\RaggedRight Spearman $\rho=0{,}256$ ($p=0{,}009$; $n=103$). Coeficiente del plazo entre
+0,044 y 0,070 en todos los modelos; M2: 0,054 ($p<0{,}05$ con HC3; $p\approx0{,}10$ agrupado).}
+\end{tcolorbox}
+\begin{tcolorbox}[caja, title=Contraste de hipótesis]
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}>{\bfseries}p{11mm}>{\RaggedRight}p{58mm}>{\RaggedRight\arraybackslash}p{43mm}@{}}
+\toprule
+ & Evidencia & Decisión\\\midrule
+H1 & Coef. estable 0,044--0,070 & \textcolor{acento}{\textbf{Respaldo moderado}}\\
+H2 & K-W $p<0{,}001$; no robusta con controles & Descriptiva, no robusta\\
+H3 & K-W $p=0{,}108$; no significativa & No respaldada\\
+H4 & K-W $p=0{,}301$; macro sin asociación & No respaldada\\\bottomrule
+\end{tabular}
+\end{tcolorbox}
+\begin{tcolorbox}[caja, colframe=dorado, colbacktitle=dorado, colback=dorado!8, title=Conclusiones]
+\begin{itemize}\setlength{\itemsep}{1mm}
+\item El plazo es la característica asociada con el monto de forma más estable; no es un efecto
+causal, pues plazo y monto se fijan juntos en el contrato.
+\item Transporte concentra proyectos más grandes, pero la brecha sectorial no es robusta.
+\item El ciclo económico se relaciona con cuántas APP se adjudican, no con su tamaño.
+\end{itemize}
+\end{tcolorbox}
+\begin{tcolorbox}[caja, title=Limitaciones]
+ProInversión (HTTP 403) y Datos Abiertos (HTTP 404) no accesibles por vía automatizada; la PPI
+excluye salud, educación y riego y termina en 2024; $R^2$ de 0,15 a 0,20.
+\end{tcolorbox}
+\end{minipage}
+\end{minipage}
+\end{minipage}
+
+% ---------------- PIE: REFERENCIAS + QR
+\begin{tikzpicture}[remember picture, overlay]
+  \fill[oscuro] (current page.south west) rectangle ([yshift=40mm]current page.south east);
+  \node[anchor=south west, text width=215mm, align=left, text=white] at ([xshift=14mm,yshift=6mm]current page.south west) {%
+    {\color{dorado}\bfseries Referencias principales}\\[1mm]
+    {\fontsize{9}{11}\selectfont
+    Banco Mundial. (2024). \textit{Private Participation in Infrastructure (PPI) Project Database}. ·
+    Castelblanco, G., Safari, P., \& De Marco, A. (2023). \textit{Buildings, 13}(10), 2452. ·
+    Cisneros-Herrera, D. et al. (2024). \textit{Buildings, 14}(1), 230. ·
+    Engel, E., Fischer, R., \& Galetovic, A. (2001). \textit{Journal of Political Economy, 109}(5), 993--1020. ·
+    Fleta-Asín, J., \& Muñoz, F. (2023). \textit{Socio-Economic Planning Sciences, 86}, 101473.}\\[2mm]
+    {\fontsize{10}{12}\selectfont\bfseries Datos, código y artículo completo: \texttt{github.com/GeraldT947/APP-Peru-2000-2025}}};
+  \node[anchor=south east, fill=white, inner sep=2mm, rounded corners=1mm] (qr) at ([xshift=-14mm,yshift=5mm]current page.south east)
+    {\qrcode[height=24mm]{\repositorio}};
+  \node[anchor=south, text=white, font=\small\bfseries] at ([yshift=0.5mm]qr.north) {Escanee: repositorio};
+\end{tikzpicture}
+\end{document}

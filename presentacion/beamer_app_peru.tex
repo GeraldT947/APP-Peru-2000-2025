@@ -1,0 +1,233 @@
+% =====================================================================
+% Presentación Beamer — Finanzas I (055D), UNCP, 2026-II · Tema 53
+% Autor: TORRES CONDOR GERALD LUIS (2024200534A)
+% Máximo 10 diapositivas (consigna 2.5). Exposición: 12 min, de ellos 3 min de extracción en vivo.
+% Compilar en Overleaf con pdfLaTeX. Archivos necesarios en el proyecto:
+%   este .tex, logo_uncp.png (opcional) y la carpeta indicada en \salidas.
+% Para IMPRIMIR para los compañeros (4 diapositivas por hoja), descomenta las dos líneas
+% marcadas con [IMPRESIÓN] y recompila.
+% =====================================================================
+\documentclass[aspectratio=169,10pt]{beamer}
+% \documentclass[aspectratio=169,10pt,handout]{beamer}   % [IMPRESIÓN] 1/2
+% \usepackage{pgfpages}\pgfpagesuselayout{4 on 1}[a4paper,border shrink=5mm,landscape] % [IMPRESIÓN] 2/2
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-noquoting,es-tabla]{babel}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{qrcode}
+
+% ---- Colores (mismos tonos que la portada del artículo) ----
+\definecolor{acento}{HTML}{0B6E78}
+\definecolor{tinta}{HTML}{16191D}
+\definecolor{fondo}{HTML}{F4F5F7}
+\definecolor{alerta}{HTML}{B23A3A}
+\usetheme{default}
+\setbeamercolor{structure}{fg=acento}
+\setbeamercolor{frametitle}{fg=tinta,bg=fondo}
+\setbeamercolor{normal text}{fg=tinta}
+\setbeamercolor{alerted text}{fg=alerta}
+\setbeamercolor{block title}{fg=white,bg=acento}
+\setbeamercolor{block body}{bg=fondo}
+\setbeamerfont{frametitle}{series=\bfseries,size=\large}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize items}[circle]
+\setbeamertemplate{blocks}[rounded][shadow=false]
+\setbeamertemplate{footline}{%
+  \leavevmode\hbox{\begin{beamercolorbox}[wd=\paperwidth,ht=3.2ex,dp=1.2ex]{frametitle}%
+    \hspace{4mm}\scriptsize\color{acento}Torres Condor · APP en el Perú, 2000--2024\hfill
+    \insertframenumber/\inserttotalframenumber\hspace{4mm}\end{beamercolorbox}}}
+
+% Carpeta de tablas y figuras generadas por 04_analisis.py (ajusta si cambia la ruta)
+\IfFileExists{salidas/tabla2_por_sector.tex}{\newcommand{\salidas}{salidas}}{%
+  \newcommand{\salidas}{overleaf_articulo/salidas}}
+\newcommand{\repo}{https://github.com/GeraldT947/APP-Peru-2000-2025}
+\newcommand{\logouncp}{\IfFileExists{logo_uncp.png}{\includegraphics[height=14mm]{logo_uncp.png}}{}}
+
+\title{Asociaciones público-privadas adjudicadas en el Perú:\\ monto, plazo y sector, 2000--2024}
+\author{Gerald Luis Torres Condor}
+\institute{Finanzas I (055D) · Escuela Profesional de Economía · UNCP}
+\date{Unidad II · Tema 53 · 2026-II}
+
+\begin{document}
+
+% ---------------------------------------------------------------- 1 (≈0:30)
+\begin{frame}[plain]
+  \begin{columns}[c]
+    \column{0.68\textwidth}
+      {\color{acento}\scriptsize\bfseries ARTÍCULO CIENTÍFICO DE APLICACIÓN}\par\medskip
+      {\Large\bfseries\inserttitle\par}\bigskip
+      {\bfseries\insertauthor}\par
+      {\small\insertinstitute}\par
+      {\small\insertdate}\par\medskip
+      {\scriptsize Docente: Mg. Ciro Iván Machacuay Meza}
+    \column{0.28\textwidth}\centering
+      \logouncp\par\bigskip
+      \qrcode[height=2.6cm]{\repo}\par
+      {\tiny Código y datos en GitHub}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- 2 (≈1:00)
+\begin{frame}{Problema, pregunta y objetivo}
+  \begin{itemize}
+    \item Las APP son uno de los mecanismos con los que el Perú financia infraestructura pública con inversión privada.
+    \item Se conoce el volumen agregado, pero poco sobre \alert{qué características de los contratos
+          se asocian con su tamaño}.
+  \end{itemize}
+  \begin{block}{Pregunta}
+    ¿Qué características sectoriales, contractuales y temporales están asociadas con el monto de
+    inversión comprometido en las APP adjudicadas en el Perú?
+  \end{block}
+  \begin{block}{Objetivo}
+    Caracterizar las APP y analizar la relación entre su monto y su sector, plazo, modalidad y año.
+  \end{block}
+\end{frame}
+
+% ---------------------------------------------------------------- 3 (≈1:30)
+\begin{frame}{Datos: construcción automatizada y reproducible}
+  \begin{columns}[t]
+    \column{0.5\textwidth}
+      \textbf{Vía 1 · API} \\[-1mm]
+      {\small Banco Mundial (WDI): PBI, inflación, tipo de cambio, FBKF, IPC de EE.\,UU. (deflactor)}\par\medskip
+      \textbf{Vía 2 · Descarga programática} \\[-1mm]
+      {\small Base PPI 2024 del Banco Mundial (.dta): 11\,640 filas $\times$ 53 variables}\par\medskip
+      \textbf{Ética del rastreo} \\[-1mm]
+      {\small robots.txt, User-Agent identificable, pausas de 1,5\,s.
+       ProInversión (HTTP 403) y CKAN (HTTP 404) documentados en incidencias.}
+    \column{0.46\textwidth}
+      \textbf{Del dato crudo a la base}\par\smallskip
+      {\small
+      \begin{tabular}{@{}lr@{}}
+        \toprule
+        Proyectos del Perú en la PPI & 184\\
+        Clasificados como APP (\textit{PPP}) & 155\\
+        Cierre financiero 2000--2024 & \textbf{147}\\
+        \midrule
+        Con monto informado & 142\\
+        Con monto y plazo & 103\\
+        \bottomrule
+      \end{tabular}}\par\medskip
+      {\scriptsize SHA-256 base: \texttt{7277fea4\ldots cbde7}\\
+       Reproducida en carpeta limpia con el mismo hash.}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- 4 (3:00 DEMOSTRACIÓN)
+\begin{frame}[fragile]{Extracción en vivo (3 minutos)}
+  \small
+  \begin{enumerate}
+    \item API del Banco Mundial: 6 indicadores, 150 filas, código HTTP en el log
+\begin{verbatim}
+!python codigo/01_extraccion_api.py
+\end{verbatim}
+    \item Descarga programática de la PPI: robots.txt, validación del .dta y SHA-256
+\begin{verbatim}
+!python codigo/02_scraping_web.py
+\end{verbatim}
+    \item Limpieza y verificación de integridad
+\begin{verbatim}
+!python codigo/03_limpieza_datos.py && sha256sum datos_procesados/*.csv
+\end{verbatim}
+  \end{enumerate}
+  \alert{Qué mostrar:} las líneas \texttt{HTTP 200} del log, las reglas R1--R3 (184 $\to$ 155 $\to$ 147)
+  y que el hash coincide con el del README.
+\end{frame}
+
+% ---------------------------------------------------------------- 5 (≈1:00)
+\begin{frame}{Método}
+  \[
+    \ln(M_i)=\beta_0+\beta_1 P_i+\boldsymbol{\gamma}'\mathbf{S}_i+\boldsymbol{\delta}'\mathbf{C}_i
+             +\boldsymbol{\theta}'\mathbf{X}_{t(i)}+\varepsilon_i
+  \]
+  \begin{itemize}\small
+    \item $M_i$: monto al cierre financiero (millones de USD de 2024) · $P_i$: plazo (años)
+    \item $\mathbf{S}_i$: sector · $\mathbf{C}_i$: subtipo contractual · $\mathbf{X}_t$: condiciones macro (API)
+    \item MCO con errores robustos \textbf{HC3}; robustez: errores agrupados por año, sin generación
+          eléctrica, sin atípicos y con el monto total
+    \item Descriptivos: Kruskal--Wallis y Spearman (sin supuesto de normalidad)
+  \end{itemize}
+  \begin{block}{Interpretación}
+    \small Asociaciones condicionales, \alert{no efectos causales}.
+  \end{block}
+\end{frame}
+
+% ---------------------------------------------------------------- 6 (≈1:00)
+\begin{frame}{Resultado 1: transporte tiene menos proyectos, pero más grandes}
+  \centering
+  \resizebox{0.8\textwidth}{!}{\input{\salidas/tabla2_por_sector}}\par\medskip
+  \begin{itemize}\small
+    \item Energía: 94 APP · Transporte: 40 APP, pero el \textbf{49,5\,\%} del monto
+    \item Mediana: transporte \textbf{330,7} vs.\ energía \textbf{121,7} millones de USD de 2024
+    \item Diferencia significativa entre sectores: Kruskal--Wallis $H=15{,}87$, $p<0{,}001$
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------- 7 (≈0:45)
+\begin{frame}{Resultado 2: el periodo cambió cuántas APP se cerraron, no su tamaño}
+  \centering
+  \includegraphics[height=0.62\textheight]{\salidas/figura1_serie_anual.png}\par
+  {\small 2008--2015 concentra 77 de 147 APP y el 65,4\,\% del monto; el monto típico no difiere
+   entre periodos ($p=0{,}30$).}
+\end{frame}
+
+% ---------------------------------------------------------------- 8 (≈1:15)
+\begin{frame}{Resultado 3: plazo y monto se asocian positivamente}
+  \begin{columns}[c]
+    \column{0.52\textwidth}
+      \includegraphics[width=\linewidth]{\salidas/figura3_plazo_vs_monto.png}
+    \column{0.46\textwidth}\small
+      \begin{itemize}
+        \item Spearman: $\rho=0{,}256$, $p=0{,}009$ ($n=103$)
+        \item Coeficiente del plazo entre \textbf{0,044 y 0,070} en todas las especificaciones
+        \item M2: $\hat\beta_1=0{,}054$ $\Rightarrow$ \textbf{+5,5\,\%} por año de plazo ($p<0{,}05$)
+        \item Con errores agrupados por año: $p\approx0{,}10$
+      \end{itemize}
+      \begin{block}{Lectura}
+        Evidencia \alert{moderada}; subtipo, iniciativa privada y ciclo macro sin asociación robusta.
+      \end{block}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- 9 (≈1:15)
+\begin{frame}{Discusión y limitaciones}
+  \begin{columns}[t]
+    \column{0.5\textwidth}
+      \textbf{Lógica financiera (valor presente)}\par\smallskip
+      {\small $I \le F\,\dfrac{1-(1+r)^{-T}}{r}$\par\smallskip
+       Con $r=10\,\%$, pasar de 20 a 30 años permite recuperar $\approx$11\,\% más de inversión;
+       el coeficiente estimado implica $\approx$72\,\%: los proyectos grandes también tienen
+       \textbf{mayor escala de flujos}.\par\smallskip
+       Plazo y monto se fijan juntos al diseñar el contrato $\Rightarrow$ \alert{no causal}.}
+    \column{0.46\textwidth}
+      \textbf{Limitaciones}\par\smallskip
+      {\small
+      \begin{itemize}
+        \item PPI: sin salud, educación ni riego; llega a 2024
+        \item Definición PPP del Banco Mundial vs.\ definición legal peruana
+        \item Plazo faltante en 43 proyectos; $R^2$ entre 0,15 y 0,20
+        \item 147 APP (población completa) frente a 400 del temario
+      \end{itemize}}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- 10 (≈0:45)
+\begin{frame}{Conclusiones}
+  \begin{enumerate}
+    \item \textbf{Contractual:} los contratos más largos se asocian con montos mayores (evidencia moderada).
+    \item \textbf{Sectorial:} transporte concentra proyectos de mayor tamaño típico; la diferencia
+          es clara en lo descriptivo y sensible a los controles.
+    \item \textbf{Temporal:} el ciclo y el periodo explican cuántas APP se cierran, no su tamaño.
+    \item \textbf{Aporte:} base propia, reproducible y verificable (API + descarga programática).
+  \end{enumerate}
+  \vfill
+  \begin{columns}[c]
+    \column{0.75\textwidth}{\scriptsize Repositorio: \url{\repo}\\
+      Datos: Banco Mundial, PPI Database 2024 y World Development Indicators.}
+    \column{0.2\textwidth}\centering\qrcode[height=1.6cm]{\repo}
+  \end{columns}
+\end{frame}
+
+\end{document}
